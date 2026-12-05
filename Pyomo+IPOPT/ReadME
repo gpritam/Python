@@ -1,0 +1,6 @@
+pip install pyomo
+
+sudo apt-get install gcc g++ gfortran git cmake liblapack-dev pkg-config --install-recommends
+sudo apt-get install swig ipython python-dev python-numpy python-scipy python-matplotlib --install-recommends
+sudo apt-get install spyder
+sudo apt-get install coinor-libipopt-dev

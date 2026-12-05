@@ -1,0 +1,101 @@
+$date
+   Mon Nov 23 09:22:15 2026 UTC
+$end
+$version
+    MyHDL 0.11.52
+$end
+$timescale
+    1ns
+$end
+
+  $scope module sol08_sr_nand $end
+    $var reg 1 ! q $end
+    $var reg 1 " qn $end
+    $var reg 1 # r_n $end
+    $var reg 1 $ s_n $end
+    $scope module d $end
+      $var reg 8 % d(0) $end
+      $var reg 8 & d(1) $end
+      $var reg 8 ' d(2) $end
+      $var reg 8 ( d(3) $end
+    $upscope $end
+    $scope module sr_latch_nand0 $end
+      $var reg 1 ! q $end
+      $var reg 1 $ s_n $end
+      $var reg 1 # r_n $end
+      $var reg 1 " qn $end
+      $scope module d $end
+        $var reg 8 % d(0) $end
+        $var reg 8 & d(1) $end
+        $var reg 8 ' d(2) $end
+        $var reg 8 ( d(3) $end
+      $upscope $end
+    $upscope $end
+  $upscope $end
+
+$enddefinitions $end
+
+$dumpvars
+0!
+1"
+1#
+1$
+b00000000 %
+b00000000 &
+b00000000 '
+b00000000 (
+$end
+#1
+#10
+0$
+#11
+1!
+#12
+0"
+#13
+#20
+1$
+#21
+#30
+0#
+#31
+1"
+#32
+0!
+#33
+#40
+1#
+#41
+#50
+0$
+0#
+#51
+1!
+#52
+#60
+1$
+1#
+#61
+0"
+0!
+#62
+1"
+1!
+#63
+0"
+0!
+#64
+1"
+1!
+#65
+0"
+0!
+#66
+1"
+1!
+#67
+0"
+0!
+#68
+1"
+1!

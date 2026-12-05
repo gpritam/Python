@@ -1,0 +1,703 @@
+$date
+   Mon Nov 23 08:32:14 2026 UTC
+$end
+$version
+    MyHDL 0.11.52
+$end
+$timescale
+    1ns
+$end
+
+  $scope module systolic $end
+    $var reg 1 ! clear $end
+    $var reg 1 " clk $end
+    $var reg 1 # rst $end
+    $scope module a_left $end
+      $var reg 8 $ a_left(0) $end
+      $var reg 8 % a_left(1) $end
+      $var reg 8 & a_left(2) $end
+      $var reg 8 ' a_left(3) $end
+    $upscope $end
+    $scope module accs $end
+      $var reg 32 ( accs(0) $end
+      $var reg 32 ) accs(1) $end
+      $var reg 32 * accs(2) $end
+      $var reg 32 + accs(3) $end
+      $var reg 32 , accs(4) $end
+      $var reg 32 - accs(5) $end
+      $var reg 32 . accs(6) $end
+      $var reg 32 / accs(7) $end
+      $var reg 32 0 accs(8) $end
+      $var reg 32 1 accs(9) $end
+      $var reg 32 2 accs(10) $end
+      $var reg 32 3 accs(11) $end
+      $var reg 32 4 accs(12) $end
+      $var reg 32 5 accs(13) $end
+      $var reg 32 6 accs(14) $end
+      $var reg 32 7 accs(15) $end
+    $upscope $end
+    $scope module b_top $end
+      $var reg 8 8 b_top(0) $end
+      $var reg 8 9 b_top(1) $end
+      $var reg 8 : b_top(2) $end
+      $var reg 8 ; b_top(3) $end
+    $upscope $end
+    $scope module systolic_array0 $end
+      $var reg 1 " clk $end
+      $var reg 1 # rst $end
+      $var reg 1 ! clear $end
+      $scope module a_left $end
+        $var reg 8 $ a_left(0) $end
+        $var reg 8 % a_left(1) $end
+        $var reg 8 & a_left(2) $end
+        $var reg 8 ' a_left(3) $end
+      $upscope $end
+      $scope module b_top $end
+        $var reg 8 8 b_top(0) $end
+        $var reg 8 9 b_top(1) $end
+        $var reg 8 : b_top(2) $end
+        $var reg 8 ; b_top(3) $end
+      $upscope $end
+      $scope module accs $end
+        $var reg 32 ( accs(0) $end
+        $var reg 32 ) accs(1) $end
+        $var reg 32 * accs(2) $end
+        $var reg 32 + accs(3) $end
+        $var reg 32 , accs(4) $end
+        $var reg 32 - accs(5) $end
+        $var reg 32 . accs(6) $end
+        $var reg 32 / accs(7) $end
+        $var reg 32 0 accs(8) $end
+        $var reg 32 1 accs(9) $end
+        $var reg 32 2 accs(10) $end
+        $var reg 32 3 accs(11) $end
+        $var reg 32 4 accs(12) $end
+        $var reg 32 5 accs(13) $end
+        $var reg 32 6 accs(14) $end
+        $var reg 32 7 accs(15) $end
+      $upscope $end
+      $scope module a_wire $end
+        $var reg 8 < a_wire(0) $end
+        $var reg 8 = a_wire(1) $end
+        $var reg 8 > a_wire(2) $end
+        $var reg 8 ? a_wire(3) $end
+        $var reg 8 @ a_wire(4) $end
+        $var reg 8 A a_wire(5) $end
+        $var reg 8 B a_wire(6) $end
+        $var reg 8 C a_wire(7) $end
+        $var reg 8 D a_wire(8) $end
+        $var reg 8 E a_wire(9) $end
+        $var reg 8 F a_wire(10) $end
+        $var reg 8 G a_wire(11) $end
+        $var reg 8 H a_wire(12) $end
+        $var reg 8 I a_wire(13) $end
+        $var reg 8 J a_wire(14) $end
+        $var reg 8 K a_wire(15) $end
+        $var reg 8 L a_wire(16) $end
+        $var reg 8 M a_wire(17) $end
+        $var reg 8 N a_wire(18) $end
+        $var reg 8 O a_wire(19) $end
+      $upscope $end
+      $scope module b_wire $end
+        $var reg 8 P b_wire(0) $end
+        $var reg 8 Q b_wire(1) $end
+        $var reg 8 R b_wire(2) $end
+        $var reg 8 S b_wire(3) $end
+        $var reg 8 T b_wire(4) $end
+        $var reg 8 U b_wire(5) $end
+        $var reg 8 V b_wire(6) $end
+        $var reg 8 W b_wire(7) $end
+        $var reg 8 X b_wire(8) $end
+        $var reg 8 Y b_wire(9) $end
+        $var reg 8 Z b_wire(10) $end
+        $var reg 8 [ b_wire(11) $end
+        $var reg 8 \ b_wire(12) $end
+        $var reg 8 ] b_wire(13) $end
+        $var reg 8 ^ b_wire(14) $end
+        $var reg 8 _ b_wire(15) $end
+        $var reg 8 ` b_wire(16) $end
+        $var reg 8 a b_wire(17) $end
+        $var reg 8 b b_wire(18) $end
+        $var reg 8 c b_wire(19) $end
+      $upscope $end
+      $scope module pe0 $end
+        $var reg 1 " clk $end
+        $var reg 1 # rst $end
+        $var reg 1 ! clear $end
+        $var reg 8 < a_in $end
+        $var reg 8 P b_in $end
+        $var reg 8 = a_out $end
+        $var reg 8 T b_out $end
+        $var reg 32 ( acc $end
+      $upscope $end
+      $scope module pe1 $end
+        $var reg 1 " clk $end
+        $var reg 1 # rst $end
+        $var reg 1 ! clear $end
+        $var reg 8 = a_in $end
+        $var reg 8 Q b_in $end
+        $var reg 8 > a_out $end
+        $var reg 8 U b_out $end
+        $var reg 32 ) acc $end
+      $upscope $end
+      $scope module pe2 $end
+        $var reg 1 " clk $end
+        $var reg 1 # rst $end
+        $var reg 1 ! clear $end
+        $var reg 8 > a_in $end
+        $var reg 8 R b_in $end
+        $var reg 8 ? a_out $end
+        $var reg 8 V b_out $end
+        $var reg 32 * acc $end
+      $upscope $end
+      $scope module pe3 $end
+        $var reg 1 " clk $end
+        $var reg 1 # rst $end
+        $var reg 1 ! clear $end
+        $var reg 8 ? a_in $end
+        $var reg 8 S b_in $end
+        $var reg 8 @ a_out $end
+        $var reg 8 W b_out $end
+        $var reg 32 + acc $end
+      $upscope $end
+      $scope module pe4 $end
+        $var reg 1 " clk $end
+        $var reg 1 # rst $end
+        $var reg 1 ! clear $end
+        $var reg 8 A a_in $end
+        $var reg 8 T b_in $end
+        $var reg 8 B a_out $end
+        $var reg 8 X b_out $end
+        $var reg 32 , acc $end
+      $upscope $end
+      $scope module pe5 $end
+        $var reg 1 " clk $end
+        $var reg 1 # rst $end
+        $var reg 1 ! clear $end
+        $var reg 8 B a_in $end
+        $var reg 8 U b_in $end
+        $var reg 8 C a_out $end
+        $var reg 8 Y b_out $end
+        $var reg 32 - acc $end
+      $upscope $end
+      $scope module pe6 $end
+        $var reg 1 " clk $end
+        $var reg 1 # rst $end
+        $var reg 1 ! clear $end
+        $var reg 8 C a_in $end
+        $var reg 8 V b_in $end
+        $var reg 8 D a_out $end
+        $var reg 8 Z b_out $end
+        $var reg 32 . acc $end
+      $upscope $end
+      $scope module pe7 $end
+        $var reg 1 " clk $end
+        $var reg 1 # rst $end
+        $var reg 1 ! clear $end
+        $var reg 8 D a_in $end
+        $var reg 8 W b_in $end
+        $var reg 8 E a_out $end
+        $var reg 8 [ b_out $end
+        $var reg 32 / acc $end
+      $upscope $end
+      $scope module pe8 $end
+        $var reg 1 " clk $end
+        $var reg 1 # rst $end
+        $var reg 1 ! clear $end
+        $var reg 8 F a_in $end
+        $var reg 8 X b_in $end
+        $var reg 8 G a_out $end
+        $var reg 8 \ b_out $end
+        $var reg 32 0 acc $end
+      $upscope $end
+      $scope module pe9 $end
+        $var reg 1 " clk $end
+        $var reg 1 # rst $end
+        $var reg 1 ! clear $end
+        $var reg 8 G a_in $end
+        $var reg 8 Y b_in $end
+        $var reg 8 H a_out $end
+        $var reg 8 ] b_out $end
+        $var reg 32 1 acc $end
+      $upscope $end
+      $scope module pe10 $end
+        $var reg 1 " clk $end
+        $var reg 1 # rst $end
+        $var reg 1 ! clear $end
+        $var reg 8 H a_in $end
+        $var reg 8 Z b_in $end
+        $var reg 8 I a_out $end
+        $var reg 8 ^ b_out $end
+        $var reg 32 2 acc $end
+      $upscope $end
+      $scope module pe11 $end
+        $var reg 1 " clk $end
+        $var reg 1 # rst $end
+        $var reg 1 ! clear $end
+        $var reg 8 I a_in $end
+        $var reg 8 [ b_in $end
+        $var reg 8 J a_out $end
+        $var reg 8 _ b_out $end
+        $var reg 32 3 acc $end
+      $upscope $end
+      $scope module pe12 $end
+        $var reg 1 " clk $end
+        $var reg 1 # rst $end
+        $var reg 1 ! clear $end
+        $var reg 8 K a_in $end
+        $var reg 8 \ b_in $end
+        $var reg 8 L a_out $end
+        $var reg 8 ` b_out $end
+        $var reg 32 4 acc $end
+      $upscope $end
+      $scope module pe13 $end
+        $var reg 1 " clk $end
+        $var reg 1 # rst $end
+        $var reg 1 ! clear $end
+        $var reg 8 L a_in $end
+        $var reg 8 ] b_in $end
+        $var reg 8 M a_out $end
+        $var reg 8 a b_out $end
+        $var reg 32 5 acc $end
+      $upscope $end
+      $scope module pe14 $end
+        $var reg 1 " clk $end
+        $var reg 1 # rst $end
+        $var reg 1 ! clear $end
+        $var reg 8 M a_in $end
+        $var reg 8 ^ b_in $end
+        $var reg 8 N a_out $end
+        $var reg 8 b b_out $end
+        $var reg 32 6 acc $end
+      $upscope $end
+      $scope module pe15 $end
+        $var reg 1 " clk $end
+        $var reg 1 # rst $end
+        $var reg 1 ! clear $end
+        $var reg 8 N a_in $end
+        $var reg 8 _ b_in $end
+        $var reg 8 O a_out $end
+        $var reg 8 c b_out $end
+        $var reg 32 7 acc $end
+      $upscope $end
+    $upscope $end
+  $upscope $end
+
+$enddefinitions $end
+
+$dumpvars
+0!
+0"
+1#
+b00000000 $
+b00000000 %
+b00000000 &
+b00000000 '
+b00000000000000000000000000000000 (
+b00000000000000000000000000000000 )
+b00000000000000000000000000000000 *
+b00000000000000000000000000000000 +
+b00000000000000000000000000000000 ,
+b00000000000000000000000000000000 -
+b00000000000000000000000000000000 .
+b00000000000000000000000000000000 /
+b00000000000000000000000000000000 0
+b00000000000000000000000000000000 1
+b00000000000000000000000000000000 2
+b00000000000000000000000000000000 3
+b00000000000000000000000000000000 4
+b00000000000000000000000000000000 5
+b00000000000000000000000000000000 6
+b00000000000000000000000000000000 7
+b00000000 8
+b00000000 9
+b00000000 :
+b00000000 ;
+b00000000 <
+b00000000 =
+b00000000 >
+b00000000 ?
+b00000000 @
+b00000000 A
+b00000000 B
+b00000000 C
+b00000000 D
+b00000000 E
+b00000000 F
+b00000000 G
+b00000000 H
+b00000000 I
+b00000000 J
+b00000000 K
+b00000000 L
+b00000000 M
+b00000000 N
+b00000000 O
+b00000000 P
+b00000000 Q
+b00000000 R
+b00000000 S
+b00000000 T
+b00000000 U
+b00000000 V
+b00000000 W
+b00000000 X
+b00000000 Y
+b00000000 Z
+b00000000 [
+b00000000 \
+b00000000 ]
+b00000000 ^
+b00000000 _
+b00000000 `
+b00000000 a
+b00000000 b
+b00000000 c
+$end
+#5
+1"
+#10
+0"
+0#
+b01011100 $
+b01101101 8
+b01011100 <
+b01101101 P
+#15
+1"
+b01011100 =
+b01101101 T
+b00000000000000000010011100101100 (
+#20
+0"
+b11111101 $
+b11100100 %
+b01100110 8
+b00001101 9
+b11111101 <
+b11100100 A
+b01100110 P
+b00001101 Q
+#25
+1"
+b11111101 =
+b01100110 T
+b00000000000000000010010111111010 (
+b01011100 >
+b00001101 U
+b00000000000000000000010010101100 )
+b11100100 B
+b01101101 X
+b11111111111111111111010000010100 ,
+#30
+0"
+b00001101 $
+b10010001 %
+b01000011 &
+b10011000 8
+b00000001 9
+b10010000 :
+b00001101 <
+b10010001 A
+b01000011 F
+b10011000 P
+b00000001 Q
+b10010000 R
+#35
+1"
+b01000011 G
+b01101101 \
+b00000000000000000001110010000111 0
+b11100100 C
+b00001101 Y
+b11111111111111111111111010010100 -
+b10010001 B
+b01100110 X
+b11111111111111111100011111011010 ,
+b01011100 ?
+b10010000 V
+b11111111111111111101011111000000 *
+b11111101 >
+b00000001 U
+b00000000000000000000010010101001 )
+b00001101 =
+b10011000 T
+b00000000000000000010000010110010 (
+#40
+0"
+b10111100 $
+b11011011 %
+b01010000 &
+b01110001 '
+b11001001 8
+b01110110 9
+b01001000 :
+b10101101 ;
+b10111100 <
+b11011011 A
+b01010000 F
+b01110001 K
+b11001001 P
+b01110110 Q
+b01001000 R
+b10101101 S
+#45
+1"
+b10111100 =
+b11001001 T
+b00000000000000000010111101001110 (
+b00001101 >
+b01110110 U
+b00000000000000000000101010100111 )
+b11111101 ?
+b01001000 V
+b11111111111111111101011011101000 *
+b01011100 @
+b10101101 W
+b11111111111111111110001000101100 +
+b11011011 B
+b10011000 X
+b11111111111111111101011011100010 ,
+b10010001 C
+b00000001 Y
+b11111111111111111111111000100101 -
+b11100100 D
+b10010000 Z
+b00000000000000000000110001000000 .
+b01010000 G
+b01100110 \
+b00000000000000000011110001100111 0
+b01000011 H
+b00001101 ]
+b00000000000000000000001101100111 1
+b01110001 L
+b01101101 `
+b00000000000000000011000000011101 4
+#50
+0"
+b00000000 $
+b00110110 %
+b11111101 &
+b00100010 '
+b00000000 8
+b10110011 9
+b01110010 :
+b11010111 ;
+b00000000 <
+b00110110 A
+b11111101 F
+b00100010 K
+b00000000 P
+b10110011 Q
+b01110010 R
+b11010111 S
+#55
+1"
+b01110001 M
+b00001101 a
+b00000000000000000000010110111101 5
+b00100010 L
+b01100110 `
+b00000000000000000011110110101001 4
+b01000011 I
+b10010000 ^
+b11111111111111111110001010110000 2
+b01010000 H
+b00000001 ]
+b00000000000000000000001110110111 1
+b11111101 G
+b10011000 \
+b00000000000000000011110110011111 0
+b11100100 E
+b10101101 [
+b00000000000000000000100100010100 /
+b10010001 D
+b01001000 Z
+b11111111111111111110110100001000 .
+b11011011 C
+b01110110 Y
+b11111111111111111110110100010111 -
+b00110110 B
+b11001001 X
+b11111111111111111100101101001000 ,
+b11111101 @
+b11010111 W
+b11111111111111111110001010100111 +
+b00001101 ?
+b01110010 V
+b11111111111111111101110010110010 *
+b10111100 >
+b10110011 U
+b00000000000000000001111100011011 )
+b00000000 =
+b00000000 T
+#60
+0"
+b00000000 %
+b00001100 &
+b00101101 '
+b00000000 9
+b00110110 :
+b00000101 ;
+b00000000 A
+b00001100 F
+b00101101 K
+b00000000 Q
+b00110110 R
+b00000101 S
+#65
+1"
+b00000000 >
+b00000000 U
+b10111100 ?
+b00110110 V
+b11111111111111111100111001011010 *
+b00001101 @
+b00000101 W
+b11111111111111111110001011101000 +
+b00000000 B
+b00000000 X
+b00110110 C
+b10110011 Y
+b11111111111111111101110011011001 -
+b11011011 D
+b01110010 Z
+b11111111111111111101110010001110 .
+b10010001 E
+b11010111 [
+b00000000000000000001101011011011 /
+b00001100 G
+b11001001 \
+b00000000000000000011101100001011 0
+b11111101 H
+b01110110 ]
+b00000000000000000000001001010101 1
+b01010000 I
+b01001000 ^
+b11111111111111111111100100110000 2
+b01000011 J
+b10101101 _
+b11111111111111111110101001000111 3
+b00101101 L
+b10011000 `
+b00000000000000000010101101100001 4
+b00100010 M
+b00000001 a
+b00000000000000000000010111011111 5
+b01110001 N
+b10010000 b
+b11111111111111111100111010010000 6
+#70
+0"
+b00000000 &
+b10101011 '
+b00000000 :
+b11000001 ;
+b00000000 F
+b10101011 K
+b00000000 R
+b11000001 S
+#75
+1"
+b01110001 O
+b10101101 c
+b11111111111111111101101101011101 7
+b00100010 N
+b01001000 b
+b11111111111111111101100000100000 6
+b00101101 M
+b01110110 a
+b00000000000000000001101010011101 5
+b10101011 L
+b11001001 `
+b00000000000000000011110110100100 4
+b01010000 J
+b11010111 _
+b11111111111111111101110101110111 3
+b11111101 I
+b01110010 ^
+b11111111111111111111011111011010 2
+b00001100 H
+b10110011 ]
+b11111111111111111111111010111001 1
+b00000000 G
+b00000000 \
+b11011011 E
+b00000101 [
+b00000000000000000001101000100010 /
+b00110110 D
+b00110110 Z
+b11111111111111111110011111110010 .
+b00000000 C
+b00000000 Y
+b10111100 @
+b11000001 W
+b11111111111111111111001110100100 +
+b00000000 ?
+b00000000 V
+#80
+0"
+b00000000 '
+b00000000 ;
+b00000000 K
+b00000000 S
+#85
+1"
+b00000000 @
+b00000000 W
+b00000000 D
+b00000000 Z
+b00110110 E
+b11000001 [
+b00000000000000000000110011011000 /
+b00000000 H
+b00000000 ]
+b00001100 I
+b00110110 ^
+b11111111111111111111101001100010 2
+b11111101 J
+b00000101 _
+b11111111111111111101110101101000 3
+b00000000 L
+b00000000 `
+b10101011 M
+b10110011 a
+b00000000000000000011010000101110 5
+b00101101 N
+b01110010 b
+b11111111111111111110110000101010 6
+b00100010 O
+b11010111 c
+b11111111111111111101010111101011 7
+#90
+0"
+#95
+1"
+b00101101 O
+b00000101 c
+b11111111111111111101011011001100 7
+b10101011 N
+b00110110 b
+b11111111111111111101101000111100 6
+b00000000 M
+b00000000 a
+b00001100 J
+b11000001 _
+b11111111111111111101101001110100 3
+b00000000 I
+b00000000 ^
+b00000000 E
+b00000000 [
+#100
+0"
+#105
+1"
+b00000000 J
+b00000000 _
+b00000000 N
+b00000000 b
+b10101011 O
+b11000001 c
+b11111111111111111110101110110111 7
+#110
+0"

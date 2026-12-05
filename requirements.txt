@@ -1,0 +1,41 @@
+# Packages needed to run the PythonBasics notebooks (01 - 20, Solution.ipynb), the Ipywidgets tutorial
+# and the machine learning tutorials (SupervisedLearning, UnsupervisedLearning, PyTorch, TensorFlow, PINN, SpikingNeuralNetwork, ProbabilityStatistics, DynamicalSystems, ComplexAnalysis, ComputerArchitecture)
+# Install inside a virtual environment with:   pip install -r requirements.txt
+# Requires Python 3.12 (recommended - all packages were tested with it).
+#
+# Ubuntu / Linux: install the CPU-only PyTorch FIRST, otherwise pip also downloads several GB of GPU libraries:
+#     pip install torch --index-url https://download.pytorch.org/whl/cpu
+#     pip install -r requirements.txt
+
+# Jupyter support for VS Code
+ipykernel
+nbformat
+
+# Scientific Python
+numpy
+scipy
+sympy
+pandas
+openpyxl        # Excel files with pandas
+
+# Visualization
+matplotlib
+seaborn
+plotly
+
+# Interactive widgets (Ipywidgets folder)
+ipywidgets
+
+# Machine learning (SupervisedLearning, UnsupervisedLearning, PyTorch, TensorFlow folders)
+scikit-learn
+torch           # see the note above for Linux
+tensorflow
+
+# Spiking neural networks (SpikingNeuralNetwork folder)
+snntorch
+
+# Hardware description and simulation (ComputerArchitecture folder)
+myhdl
+
+# Time-zone database (needed on Windows for zoneinfo in notebook 18)
+tzdata

@@ -1,0 +1,60 @@
+$date
+   Mon Nov 23 07:25:44 2026 UTC
+$end
+$version
+    MyHDL 0.11.52
+$end
+$timescale
+    1ns
+$end
+
+  $scope module mux4 $end
+    $var reg 2 ! sel $end
+    $var reg 8 " y $end
+    $scope module d $end
+      $var reg 8 # d(0) $end
+      $var reg 8 $ d(1) $end
+      $var reg 8 % d(2) $end
+      $var reg 8 & d(3) $end
+    $upscope $end
+    $scope module mux40 $end
+      $var reg 8 # d0 $end
+      $var reg 8 $ d1 $end
+      $var reg 8 % d2 $end
+      $var reg 8 & d3 $end
+      $var reg 2 ! sel $end
+      $var reg 8 " y $end
+    $upscope $end
+  $upscope $end
+
+$enddefinitions $end
+
+$dumpvars
+b00 !
+b00000000 "
+b00000000 #
+b00000000 $
+b00000000 %
+b00000000 &
+$end
+b00010001 #
+b00100010 $
+b00110011 %
+b01000100 &
+b00010001 "
+#10
+b01 !
+b00100010 "
+#20
+b10 !
+b00110011 "
+#30
+b11 !
+b01000100 "
+#40
+b10 !
+b00110011 "
+#50
+b00 !
+b00010001 "
+#60

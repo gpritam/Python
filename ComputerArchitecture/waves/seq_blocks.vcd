@@ -1,0 +1,219 @@
+$date
+   Mon Nov 23 07:23:08 2026 UTC
+$end
+$version
+    MyHDL 0.11.52
+$end
+$timescale
+    1ns
+$end
+
+  $scope module seq_blocks $end
+    $var reg 8 ! q $end
+    $var reg 4 " count $end
+    $var reg 4 # sh $end
+    $var reg 1 $ clk $end
+    $var reg 8 % d $end
+    $var reg 1 & en $end
+    $var reg 1 ' rst $end
+    $var reg 1 ( sin $end
+    $scope module register0 $end
+      $var reg 1 $ clk $end
+      $var reg 1 ' rst $end
+      $var reg 1 & en $end
+      $var reg 8 % d $end
+      $var reg 8 ! q $end
+    $upscope $end
+    $scope module counter0 $end
+      $var reg 1 $ clk $end
+      $var reg 1 ' rst $end
+      $var reg 1 & en $end
+      $var reg 4 " count $end
+    $upscope $end
+    $scope module shift_register0 $end
+      $var reg 1 $ clk $end
+      $var reg 1 ' rst $end
+      $var reg 1 ( serial_in $end
+      $var reg 4 # q $end
+    $upscope $end
+  $upscope $end
+
+$enddefinitions $end
+
+$dumpvars
+b00000000 !
+b0000 "
+b0000 #
+0$
+b00000000 %
+0&
+1'
+0(
+$end
+#5
+1$
+#10
+0$
+0'
+1&
+#15
+1$
+b0001 "
+#20
+0$
+b00001010 %
+1(
+#25
+1$
+b00001010 !
+b0010 "
+b0001 #
+#30
+0$
+b00010100 %
+#35
+1$
+b0011 #
+b0011 "
+b00010100 !
+#40
+0$
+b00011110 %
+0(
+#45
+1$
+b00011110 !
+b0100 "
+b0110 #
+#50
+0$
+b00101000 %
+#55
+1$
+b1100 #
+b0101 "
+b00101000 !
+#60
+0$
+b00110010 %
+1(
+#65
+1$
+b00110010 !
+b0110 "
+b1001 #
+#70
+0$
+0&
+b00111100 %
+0(
+#75
+1$
+b0010 #
+#80
+0$
+b01000110 %
+#85
+1$
+b0100 #
+#90
+0$
+b01010000 %
+#95
+1$
+b1000 #
+#100
+0$
+1&
+b01011010 %
+#105
+1$
+b01011010 !
+b0111 "
+b0000 #
+#110
+0$
+b01100100 %
+#115
+1$
+b1000 "
+b01100100 !
+#120
+0$
+b01101110 %
+#125
+1$
+b01101110 !
+b1001 "
+#130
+0$
+b01111000 %
+#135
+1$
+b1010 "
+b01111000 !
+#140
+0$
+b10000010 %
+#145
+1$
+b10000010 !
+b1011 "
+#150
+0$
+b10001100 %
+#155
+1$
+b1100 "
+b10001100 !
+#160
+0$
+b10010110 %
+#165
+1$
+b10010110 !
+b1101 "
+#170
+0$
+b10100000 %
+#175
+1$
+b1110 "
+b10100000 !
+#180
+0$
+b10101010 %
+#185
+1$
+b10101010 !
+b1111 "
+#190
+0$
+b10110100 %
+#195
+1$
+b0000 "
+b10110100 !
+#200
+0$
+b10111110 %
+#205
+1$
+b10111110 !
+b0001 "
+#210
+0$
+b11001000 %
+#215
+1$
+b0010 "
+b11001000 !
+#220
+0$
+b11010010 %
+#225
+1$
+b11010010 !
+b0011 "
+#230
+0$

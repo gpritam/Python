@@ -1,0 +1,627 @@
+% !TeX spellcheck = en_US
+
+\documentclass[10pt]{beamer}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\mode<presentation>
+{
+%% Customized User theme
+\useinnertheme[shadow=true]{rounded}
+
+
+%% Customized Outer theme
+%\useoutertheme{infolines}
+\setbeamercolor*{author in head/foot}{parent=palette tertiary}
+\setbeamercolor*{title in head/foot}{parent=palette secondary}
+\setbeamercolor*{date in head/foot}{parent=palette tertiary}
+
+\setbeamercolor*{section in head/foot}{parent=palette tertiary}
+\setbeamercolor*{subsection in head/foot}{parent=palette primary}
+
+\defbeamertemplate*{footline}{infolines theme}
+{
+  \leavevmode%
+  \hbox{%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{author in head/foot}%
+    \usebeamerfont{author in head/foot}\insertshortauthor
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,center]{title in head/foot}%
+    \usebeamerfont{title in head/foot}\insertshorttitle
+  \end{beamercolorbox}%
+  \begin{beamercolorbox}[wd=.333333\paperwidth,ht=2.25ex,dp=1ex,right]{date in head/foot}%
+    \usebeamerfont{date in head/foot}\insertshortdate{}\hspace*{2em}
+    \insertframenumber{} / \inserttotalframenumber\hspace*{2ex} 
+  \end{beamercolorbox}}%
+  \vskip0pt%
+}
+
+\defbeamertemplate*{headline}{infolines theme}
+{
+  \leavevmode%
+%   \hbox{%
+%   \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.25ex,dp=1ex,right]{section in head/foot}%
+%     \usebeamerfont{section in head/foot}\insertsectionhead\hspace*{2ex}
+%   \end{beamercolorbox}%
+%   \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.25ex,dp=1ex,left]{subsection in head/foot}%
+%     \usebeamerfont{subsection in head/foot}\hspace*{2ex}\insertsubsectionhead
+%   \end{beamercolorbox}
+%   }%
+  \vskip0pt%
+}
+
+\setbeamersize{text margin left=1em,text margin right=1em}
+
+%% Color theme
+\setbeamerfont{block title}{size={}}
+\setbeamercolor{titlelike}{parent=structure,bg=white}
+
+\definecolor{darkred}{rgb}{0.3,0,0}
+\definecolor{darkred111}{rgb}{0.3,1,1}
+\definecolor{blue111}{rgb}{1,1,0.3}
+\definecolor{skyblue}{rgb}{0.4,0.3,0.3}
+
+\setbeamercolor{titlelike}{parent=structure,bg=darkred}
+
+\setbeamercolor{section in toc}{fg=black,bg=darkred}
+\setbeamercolor{alerted text}{fg=darkred!80!gray}
+\setbeamercolor*{palette primary}{fg=darkred!60!black,bg=skyblue}%%%%%
+\setbeamercolor*{palette secondary}{fg=darkred!30!black,bg=white}
+\setbeamercolor*{palette tertiary}{bg=darkred!80!black,fg=gray!10!white}
+\setbeamercolor*{palette quaternary}{fg=darkred,bg=gray!5!white}
+
+\setbeamercolor*{sidebar}{fg=darkred,bg=gray!15!white}
+
+\setbeamercolor*{palette sidebar primary}{fg=darkred!10!black}
+\setbeamercolor*{palette sidebar secondary}{fg=white}
+\setbeamercolor*{palette sidebar tertiary}{fg=darkred!50!black}
+\setbeamercolor*{palette sidebar quaternary}{fg=gray!10!white}
+
+%\setbeamercolor*{titlelike}{parent=palette primary}
+\setbeamercolor{titlelike}{parent=palette primary,fg=white}%%%%
+\setbeamercolor{frametitle}{bg=darkred!80!black}%%%%%
+\setbeamercolor{frametitle right}{bg=darkred!80!black}
+
+\setbeamercolor*{separation line}{}
+\setbeamercolor*{fine separation line}{}
+
+\setbeamercolor{block title}{fg=white,bg=darkred}
+}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{subfigure}
+\usepackage{wrapfig}
+\usepackage{graphics}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{textcomp}
+\usepackage{multimedia}
+\usepackage[font=small,labelfont=bf]{caption}
+\everymath{\displaystyle}
+
+\usepackage{relsize}
+\usepackage{natbib}
+\usepackage{amssymb}
+\usepackage{rotating,multirow,setspace,colordvi}
+\usepackage{color,colortbl}
+\usepackage{dcolumn}
+\usepackage{bm}
+\usepackage{pstricks}
+\usepackage{multido}
+
+
+
+
+\definecolor{Blue}{rgb}{0.3,0.3,0.9}
+\definecolor{LightCyan}{rgb}{0.88,1,1}
+\renewcommand{\thempfootnote}{\arabic{mpfootnote}}
+
+\newenvironment<>{varblock}[2][.9\textwidth]{
+  \setlength{\textwidth}{#1}
+  \begin{actionenv}#3
+    \def\insertblocktitle{#2}
+    \par%
+    \usebeamertemplate{block begin}
+}
+{\par
+    \usebeamertemplate{block end}
+  \end{actionenv}
+}
+
+
+\usepackage{framed}
+%\definecolor{shadecolor}{rgb}{1.0,0.8,0.3}
+
+\definecolor{shadecolor}{rgb}{0,0,0.2}
+\colorlet{shadecolor}{shadecolor}
+\colorlet{framecolor}{darkred!80!black}
+\usepackage{lipsum}
+
+\newenvironment{frameshaded}{
+\def\FrameCommand{\fboxrule=\FrameRule\fboxsep=\FrameSep \fcolorbox{framecolor}{shadecolor}}%
+\MakeFramed {\FrameRestore}}
+{\endMakeFramed}
+
+
+\usepackage{tikz}
+\usetikzlibrary{calc}
+% put color to \boxed math command
+\newcommand*{\boxcolor}{orange}
+\makeatletter
+\renewcommand{\boxed}[1]{\textcolor{\boxcolor}{%
+\tikz[baseline={([yshift=-1ex]current bounding box.center)}] \node [rectangle, minimum width=1ex,rounded corners,draw] {\normalcolor\m@th$\displaystyle#1$};}}
+ \makeatother
+
+
+\hypersetup{urlcolor=blue, colorlinks=true} % Colors hyperlinks in blue - change to black if annoying
+\title{\ttitle} % Defines the thesis title - don't touch this
+
+% Comment out the next line if you do not want compile everything
+%\newcommand*{\ConditionalCompilation}{}
+
+\ifdefined\ConditionalCompilation
+  % put the content you want to compile not always
+\fi
+
+\usepackage{algpseudocode}
+\usepackage{algorithm}
+\usepackage{animate}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\title[Comparative study of Q-learning \& A2C]{Enhancing Policy Gradient Methods: A Comprehensive Study of Advantage Actor-Critic}
+\author[S.~Sinha, N.~Sharma, P.~Giri]{\textbf{Samarendra Kumar Sinha, Nivedita Sharma, Pritam~Giri}}
+%\institute[Indian Institute of Science]{\vspace{10pt} Department of Mechanical Engineering\\ Indian Institute of Science\\Bangalore }
+%\logo{\includegraphics[scale=0.05,clip]{Figures/logo.eps}}
+\date{}
+\newcommand\fieldplotwidth{0.16}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+\begin{frame}[plain]
+	\titlepage
+	
+	\vspace{-15mm}
+	\begin{figure}
+		\centering
+		%\includegraphics[scale=0.2,clip]{Figures/logo.eps}
+	\end{figure}
+	%\centering{Oral Examination for the Degree of Ph.D.} \\
+	\vspace{1mm}
+	\centering{\small{14 June, 2025}}
+\end{frame}
+\date{14 June 2025}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Contents}
+	
+	\begin{enumerate}
+		\item Motivation
+		\begin{itemize}
+			\item Overview of Q-learning algorithm
+			\item Overview of Advantage Actor-Critic(A2C) algorithm
+			\item Advantages and disadvantages of Q-learning and A2C
+		\end{itemize}
+		\item Comparative study in OpenAI Gym environment
+		\begin{itemize}
+			\item Methodology
+			\item \texttt{CartPole-v1} environment
+			\item \texttt{LunarLander-v3} environment
+			\item \texttt{MountainCarContinuous-v0} environment
+			\item \texttt{Pendulum-v1} environment
+		\end{itemize}
+	\item Final remarks
+	\end{enumerate}
+		
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Motivation}
+	\begin{itemize}
+		\item The key differences, advantages, and disadvantages of Q-Learning and Advantage Actor-Critic (A2C) methods in reinforcement learning are studied
+		\item \boxed{\text{Overview of Q-learning}}
+	\end{itemize}
+\begin{columns}
+	\begin{column}{0.5\textwidth}	
+    \begin{itemize}
+    	\item Q-Learning is a model-free, off-policy reinforcement learning algorithm that aims to learn the value of an action in a particular state
+    	\item It utilizes a Q-table to store the expected utility of taking a given action in a given state. The Q-values are updated using the Bellman equation:
+    	$$Q(s_t,a_t) \leftarrow Q(s_t,a_t) + \alpha \left[ r_{t+1} + \gamma \max_{a^\prime} Q(s_{t+1},a^\prime) - Q(s_t,a_t) \right]$$ 
+    \end{itemize}
+	\end{column}
+	\begin{column}{0.5\textwidth}	
+      \begin{figure}[ht]
+	\centering
+	\newrgbcolor{viol}{0.6 0.2 0}
+	\psset{unit=0.75cm,algebraic=true,linewidth=0.8pt,arrowsize=3pt 2,arrowinset=0.25}
+	\begin{pspicture}(-4,-2)(4,2)
+		\pspolygon[fillcolor=viol,fillstyle=solid,opacity=0.1](-1,2)(-1,-2)(1,-2)(1,2)
+		\pspolygon[fillcolor=viol,fillstyle=solid,opacity=0.1](-3.65,1.35)(-3.65,0.55)(-1.95,0.55)(-1.95,1.35)
+		\pspolygon[fillcolor=viol,fillstyle=solid,opacity=0.1](-3.65,-1.35)(-3.65,-0.55)(-1.95,-0.55)(-1.95,-1.35)
+		\pscircle[fillcolor=viol,fillstyle=solid,opacity=0.1](3,0){0.75}
+		\psline[]{->}(-1.95,0.95)(-1,0.95)
+		\psline[]{->}(-1.95,-0.95)(-1,-0.95)
+		\psline[]{->}(1,0)(2.25,0)
+		\begin{scriptsize}
+		\rput(-2.8,1){$State$}
+		\rput(-2.8,-1){$Action$}
+		\rput(3,0){$Q Value$}
+		\rput(0,0){$Q Table$}
+		\end{scriptsize}
+	\end{pspicture}
+	\caption{\scriptsize{Q-Learning algorithm}}
+	\end{figure}
+	\end{column}
+\end{columns}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Motivation}
+	\begin{itemize}
+		\item \boxed{\text{Q-Learning algorithm}}
+	\end{itemize}
+
+\begin{algorithmic}[1]
+	\State Initialize Q-values: $Q(s, a) \gets 0$ for all state-action pairs $(s, a)$
+	\State Set learning rate: $\alpha \in (0, 1)$, discount factor: $\gamma \in (0, 1)$, exploration rate: $\epsilon \in (0, 1)$, and the number of episodes: $N$
+	
+	\For{each episode $i = 1$ to $N$}
+	\State Initialize state: $s \gets s_0$
+	
+	\While{not terminal state}
+	\If{random number $< \epsilon$}
+	\State Choose action $a$ randomly
+	\Else
+	\State Choose action $a \gets \text{argmax}_{a'} Q(s, a')$
+	\EndIf
+	
+	\State Take action $a$, observe reward $r$ and next state $s'$
+	
+	\State Update Q-value:
+	$Q(s, a) \gets Q(s, a) + \alpha \left( r + \gamma \max_{a'} Q(s', a') - Q(s, a) \right)$
+	
+	\State Update state: $s \gets s'$
+	\EndWhile
+	\EndFor	
+\end{algorithmic}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Motivation}
+	\begin{itemize}
+		\item \boxed{\text{Overview of Advantage Actor-Critic (A2C)}}
+	\end{itemize}
+\begin{columns}
+	\begin{column}{0.5\textwidth}	
+		\begin{itemize}
+			\item A2C is a policy-based reinforcement learning algorithm that combines the benefits of both value-based and policy-based methods
+			\item It maintains two separate structures: an actor that proposes actions and a critic that evaluates them. The advantage function is used to reduce variance in the policy gradient updates:
+			$$A(s_t,a_t) = Q(s_t,a_t) - V(s_t)$$
+		\end{itemize}
+	\end{column}
+	\begin{column}{0.5\textwidth}	
+		\begin{figure}[ht]
+			\centering
+			\includegraphics[scale=0.25]{Figures/a2c.png}\\
+			\caption{\scriptsize{Advantage Actor-Critic algorithm}}
+		\end{figure}
+	\end{column}
+\end{columns}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Motivation}
+	\begin{itemize}
+	\item \boxed{\text{Advantage Actor-Critic(A2C) algorithm}}
+	\end{itemize}
+	
+\begin{algorithmic}[1]
+	\State Initialize policy network $\pi_\theta(a|s)$ with parameters $\theta$ and value network $V_\phi(s)$ with parameters $\phi$
+	\State Initialize replay buffer $R$, learning rate $\alpha$ and discount factor $\gamma$
+	
+	\For{each episode}
+	\State Initialize state $s_0$
+	\For{each time step $t$}
+	\State Select action $a_t \sim \pi_\theta(a|s_t)$
+	\State Execute action $a_t$, observe reward $r_t$ and next state $s_{t+1}$
+	\State Store transition $(s_t, a_t, r_t, s_{t+1})$ in $R$
+	\State Compute advantage $A_t = r_t + \gamma V_\phi(s_{t+1}) - V_\phi(s_t)$
+	\State Update value function and policy:
+	\begin{eqnarray}
+		\phi &\leftarrow& \phi + \alpha \nabla_\phi (A_t^2)\nonumber\\
+		\theta &\leftarrow& \theta + \alpha \nabla_\theta \log \pi_\theta(a_t|s_t) A_t\nonumber
+	\end{eqnarray}
+	\State Set $s_t \leftarrow s_{t+1}$
+	\EndFor
+	\EndFor
+\end{algorithmic}
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Motivation}
+	\begin{itemize}
+		\item \boxed{\text{Advantages and disadvantages of Q-Learning \& A2C algorithms}}
+	\end{itemize}
+	\begin{itemize}
+		\item Q-Learning
+		\begin{itemize}
+			\item Advantages:
+			\begin{itemize}
+				\item Simplicity and ease of implementation
+				\item Effective in small state spaces
+			\end{itemize}
+			\item Disadvantages:
+			\begin{itemize}
+				\item Struggles with large state spaces due to Q-table size
+				\item Requires a lot of exploration to converge
+			\end{itemize}
+		\end{itemize}
+		
+		\item Advantage Actor-Critic (A2C)
+		\begin{itemize}
+	\item Advantages:
+	\begin{itemize}
+		\item More efficient in continuous action spaces
+		\item Reduces variance in policy updates, leading to faster convergence
+	\end{itemize}
+	\item Disadvantages:
+	\begin{itemize}
+		\item More complex to implement
+		\item Requires careful tuning of hyperparameters
+	\end{itemize}
+	\end{itemize}
+	\end{itemize}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Comparative study in OpenAI Gym environment}
+	\begin{itemize}
+		\item \boxed{\text{Methodology}}
+	\end{itemize}
+
+\begin{itemize}
+	\item \textbf{Environment Setup:} We ensure first that the environments in OpenAI Gym are properly initialized and configured for consistent results.
+	
+	\item \textbf{Algorithm Implementation:} We implement the Q-Learning \& A2C algorithm using the PyTorch framework and ensure that the neural network architecture is suitable for each environment's state and action spaces.
+	
+	\item \textbf{Hyperparameter Tuning:} Next, we define a set of hyperparameters (e.g., learning rate, discount factor, number of episodes etc.) and perform systematic tuning to identify optimal settings for each environment.
+	
+	\item \textbf{Training and Evaluation:} We train the Q-Learning \& A2C agent in each environment for a fixed number of episodes and record performance metrics such as average reward, training time, and convergence behavior.
+	
+	\item \textbf{Documentation and Reporting:} Finally, we document the methodology, results, and insights gained from the study and prepare a comprehensive report that includes code snippets, performance graphs, and interpretations of the findings.
+\end{itemize}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Comparative study in OpenAI Gym environment}
+	\begin{itemize}
+		\item \boxed{\text{\texttt{CartPole-v1} environment}}
+		\item The primary goal is to maintain the pole in an upright position while the cart moves along a one-dimensional track.
+		\item \boxed{\text{Environment Description}}
+	\end{itemize}
+\begin{columns}
+	\begin{column}{0.65\textwidth}	
+		\begin{itemize}
+			\item \textbf{State Space:} The state of the environment is represented by a four-dimensional vector having following elements: (i) cart position ($x$), (ii) cart velocity ($\dot{x}$), (iii) pole angle ($\theta$), and (iv) pole angular velocity ($\dot{\theta}$)
+			\item \textbf{Action Space:} The agent can take one of two actions: (i) Action 0 (move the cart to the left) and (ii) Action 1: (move the cart to the right)
+			\item \textbf{Reward Structure:} The agent receives a reward of +1 for every time step that the pole remains upright (i.e., $\left|\theta \right| < 12^o$). The episode ends when the pole falls beyond this threshold or the cart moves out of bounds.
+		\end{itemize}
+	\end{column}
+	\begin{column}{0.35\textwidth}	
+		\begin{figure}[ht]
+			\centering
+			\includegraphics[scale=0.7]{Figures/cartpole.png}\\
+			\caption{\scriptsize{\texttt{CartPole-v1} environment}}
+		\end{figure}
+	\end{column}
+\end{columns}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Comparative study in OpenAI Gym environment}
+	\begin{itemize}
+		\item \boxed{\text{\texttt{CartPole-v1} environment}}
+	\end{itemize}
+
+
+\begin{columns}
+	\begin{column}{0.475\textwidth}	
+		\begin{figure}[ht]
+			\centering
+			\includegraphics[scale=0.2]{Figures/cartpole_ql.eps}\\
+			\caption{\scriptsize{Training convergence behavior for Q-Learning algorithm. Following hyperparameters are used: $\alpha=0.1$, $\gamma=0.99$, $\epsilon=1$, $\epsilon \text{ decay rate}=10^{-5}$, number of episodes = 50000, training time = 193 seconds, size of the trained model = 235 kB}}
+		\end{figure}
+	\end{column}
+	\begin{column}{0.475\textwidth}	
+		\begin{figure}[ht]
+			\centering
+			\includegraphics[scale=0.2]{Figures/cartpole_a2c.eps}\\
+			\caption{\scriptsize{Training convergence behavior for A2C algorithm. Following hyperparameters are used: actor network hidden layer nodes = 64 \& 32, critic network hidden layer nodes = 64 \& 32, actor network learning rate = $10^{-3}$, critic network learning rate = $10^{-3}$, $\gamma=0.99$, number of episodes = 692, training time = 480 seconds, size of the trained model = 13 kB}}
+		\end{figure}
+	\end{column}
+\end{columns}
+
+
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Comparative study in OpenAI Gym environment}
+	\begin{itemize}
+		\item \boxed{\text{\texttt{LunarLander-v3} environment}}
+		\item The agent is tasked with controlling a lunar lander that is affected by gravity and must land on a designated landing pad.
+\item \boxed{\text{Environment Description}}
+\end{itemize}
+\begin{columns}
+\begin{column}{0.65\textwidth}	
+	\begin{itemize}
+		\item \textbf{State Space:} The state of the environment is represented by a eight-dimensional vector having following elements: horizontal \& vertical position of the lander ($x$, $y$), horizontal \& vertical velocity of the lander ($\dot{x}$, $\dot{y}$), angle \& angular velocity of the lander ($\theta$, $\dot{\theta}$), and two booleans indicating whether the left and right leg are in contact with the ground ($l$, $r$)
+		\item \textbf{Action Space:} The agent can take one of four actions: do nothing (Action 0), apply thrust to the left (Action 1), apply downward thrust to the main engine (Action 2), and apply thrust to the right (Action 3)
+%		\item \textbf{Reward Structure:} A reward of +100 is given for a successful landing on the landing pad, a penalty of -100 is incurred for crashing, and additional rewards or penalties are given encouraging smooth landings and discouraging erratic movements.
+	\end{itemize}
+\end{column}
+\begin{column}{0.35\textwidth}	
+	\begin{figure}[ht]
+		\centering
+		\includegraphics[scale=0.35]{Figures/lunarlander.png}\\
+		\caption{\scriptsize{\texttt{LunarLander-v3} environment}}
+	\end{figure}
+\end{column}
+\end{columns}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Comparative study in OpenAI Gym environment}
+	\begin{itemize}
+		\item \boxed{\text{\texttt{LunarLander-v3} environment}}
+	\end{itemize}
+	
+	
+\begin{columns}
+	\begin{column}{0.475\textwidth}	
+		\begin{figure}[ht]
+			\centering
+			\includegraphics[scale=0.2]{Figures/lunarlander_ql.eps}\\
+			\caption{\scriptsize{Training convergence behavior for Q-Learning algorithm. Following hyperparameters are used: $\alpha=0.1$, $\gamma=0.99$, $\epsilon=1$, $\epsilon \text{ decay rate}=5\times 10^{-6}$, number of episodes = 75000, training time = 1276 seconds, size of the trained model = 6 MB}}
+		\end{figure}
+	\end{column}
+	\begin{column}{0.475\textwidth}	
+		\begin{figure}[ht]
+			\centering
+			\includegraphics[scale=0.2]{Figures/lunarlander_a2c.eps}\\
+			\caption{\scriptsize{Training convergence behavior for A2C algorithm. Following hyperparameters are used: actor network hidden layer nodes = 128 \& 128, critic network hidden layer nodes = 128 \& 128, actor network learning rate = $5\times 10^{-4}$, critic network learning rate = $5\times 10^{-4}$, $\gamma=0.99$, number of episodes = 904, training time = 1140 seconds, size of the trained model = 77 kB}}
+		\end{figure}
+	\end{column}
+\end{columns}	
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Comparative study in OpenAI Gym environment}
+	\begin{itemize}
+		\item \boxed{\text{\texttt{Pendulum-v1} environment}}
+		\item The primary goal is to balance the pendulum in an upright position by applying torque.
+		\item \boxed{\text{Environment Description}}
+	\end{itemize}
+	\begin{columns}
+		\begin{column}{0.65\textwidth}	
+			\begin{itemize}
+				\item \textbf{State Space:} The state of the pendulum is represented by three continuous variables: horizontal position ($\cos \theta$) and vertical position ($\sin \theta$) of the free end, and angular velocity ($\dot{\theta}$).
+				\item \textbf{Action Space:} The action space consists of a single continuous variable representing the torque ($\tau$) applied to the pendulum.
+				\item \textbf{Reward Structure:} The reward function is designed to encourage the agent to keep the pendulum upright while minimizing the energy used. The reward can be expressed as: $ \text{reward} = -\theta^2 - \dot{\theta}^2/10 - \tau^2/1000$
+			\end{itemize}
+		\end{column}
+		\begin{column}{0.35\textwidth}	
+			\begin{figure}[ht]
+				\centering
+				\includegraphics[scale=0.7]{Figures/pendulum.png}\\
+				\caption{\scriptsize{\texttt{Pendulum-v1} environment}}
+			\end{figure}
+		\end{column}
+	\end{columns}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Comparative study in OpenAI Gym environment}
+	\begin{itemize}
+		\item \boxed{\text{\texttt{Pendulum-v1} environment}}
+	\end{itemize}
+	
+	
+	
+	\begin{columns}
+		\begin{column}{0.475\textwidth}	
+			\begin{figure}[ht]
+				\centering
+				\includegraphics[scale=0.2]{Figures/pendulum_ql.eps}\\
+				\caption{\scriptsize{Training convergence behavior for Q-Learning algorithm. Following hyperparameters are used: $\alpha=0.1$, $\gamma=0.9$, $\epsilon=1$, $\epsilon \text{ decay rate}=5\times 10^{-4}$, number of episodes = 5000, training time = 600 seconds, size of the trained model = 525 kB}}
+			\end{figure}
+		\end{column}
+		\begin{column}{0.475\textwidth}	
+			\begin{figure}[ht]
+				\centering
+				\includegraphics[scale=0.2]{Figures/pendulum_a2c.eps}\\
+				\caption{\scriptsize{Training convergence behavior for A2C algorithm. Following hyperparameters are used: actor network hidden layer nodes = 64 \& 32, critic network hidden layer nodes = 64 \& 32, actor network learning rate = $10^{-3}$, critic network learning rate = $5\times 10^{-3}$, $\gamma=0.99$, number of episodes = 1000, training time = 890 seconds, size of the trained model = 14.2 kB}}
+			\end{figure}
+		\end{column}
+	\end{columns}	
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Comparative study in OpenAI Gym environment}
+	\begin{itemize}
+		\item \boxed{\text{\texttt{MountainCarContinuous-v0} environment}}
+		\item The agent/car is placed in a one-dimensional valley between two hills. The objective is to drive the car up the hill on the right side of the valley. However, the car's engine is not powerful enough to reach the goal directly; it must build momentum by moving back and forth between the hills.
+\item \boxed{\text{Environment Description}}
+\end{itemize}
+\begin{columns}
+\begin{column}{0.65\textwidth}	
+	\begin{itemize}
+		\item \textbf{State Space:} The state space of the MountainCarContinuous environment consists of two continuous variables: car's position ($x$) and velocity ($\dot{x}$)
+		\item \textbf{Action Space:} The action space is continuous, allowing the agent to apply a force to the car.
+		\item \textbf{Reward Structure:} The agent receives a reward of -1 for each time step until it reaches the goal.
+		Once the car reaches the goal, the episode ends, and the agent receives a reward of 0.		
+	\end{itemize}
+\end{column}
+\begin{column}{0.35\textwidth}	
+	\begin{figure}[ht]
+		\centering
+		\includegraphics[scale=0.2]{Figures/mountaincar.png}\\
+		\caption{\scriptsize{\texttt{MountainCarContinuous-v0} environment}}
+	\end{figure}
+\end{column}
+\end{columns}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Comparative study in OpenAI Gym environment}
+	\begin{itemize}
+		\item \boxed{\text{\texttt{MountainCarContinuous-v0} environment}}
+	\end{itemize}
+	
+	
+	
+\begin{columns}
+	\begin{column}{0.475\textwidth}	
+		\begin{figure}[ht]
+			\centering
+			\includegraphics[scale=0.2]{Figures/mountaincar_ql.eps}\\
+			\caption{\scriptsize{Training convergence behavior for Q-Learning algorithm. Following hyperparameters are used: $\alpha=0.9$, $\gamma=0.9$, $\epsilon=1$, $\epsilon \text{ decay rate}=10^{-3}$, number of episodes = 2000, training time = 380 seconds, size of the trained model = 39 kB}}
+		\end{figure}
+	\end{column}
+	\begin{column}{0.475\textwidth}	
+		\begin{figure}[ht]
+			\centering
+			\includegraphics[scale=0.2]{Figures/mountaincar_a2c.eps}\\
+			\caption{\scriptsize{Training convergence behavior for A2C algorithm. Following hyperparameters are used: actor network hidden layer nodes = 64 \& 32, critic network hidden layer nodes = 64 \& 32, actor network learning rate = $2\times 10^{-3}$, critic network learning rate = $2\times 10^{-3}$, $\gamma=0.99$, number of episodes = 1000, training time = 772 seconds, size of the trained model = 14 kB}}
+		\end{figure}
+	\end{column}
+\end{columns}	
+	
+	
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{Final remarks}
+	\begin{itemize}
+		\item A2C reduces variance in policy updates, leading to faster convergence in comparison to the Q-Learning.
+		\item Q-Learning is more effective for the cases with small state spaces.
+		\item Q-Learning takes more space for storing the trained model than that of A2C model.
+		\item It is worth exploring more advanced algorithms like SAC, PPO etc. next.
+	\end{itemize}	
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}
+	\frametitle{References}
+\begin{enumerate}
+	\item M. Wang \textit{Advantage Actor Critic Tutorial: minA2C}, towards Data Science
+	\item V. Mnih, A. P. Badia, M. Mirza, A. Graves, T. P. Lillicrap, T. Harley, D. Silver, K. Kavukcuoglu \textit{Asynchronous Methods for Deep Reinforcement Learning}, Proceedings of the 33 rd International Conference on Machine Learning, Vol. 48, New York, NY, USA, 2016
+	\item R. S. Sutton, A. G. Barto \textit{Reinforcement Learning: An Introduction}, Second Edition, MIT Press, 2018
+\end{enumerate}	
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{frame}[plain]
+	\begin{center}
+		\Huge Thank You!
+	\end{center}
+\end{frame}
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\end{document}

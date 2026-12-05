@@ -1,0 +1,157 @@
+% !TeX spellcheck = en_US
+
+\documentclass[a4paper,12pt]{article}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{psfrag}
+\usepackage{color}
+\usepackage[nooneline,tight]{subfigure}
+
+\usepackage{graphicx}
+\usepackage{amsfonts}
+\usepackage{subfigure}
+\usepackage{tabularx,multirow}
+\usepackage{longtable}
+\usepackage{color}
+\usepackage[figuresright]{rotating}
+\usepackage{epsfig}
+\usepackage{changebar}
+\usepackage{graphicx}% Include figure files
+\usepackage{dcolumn}% Align table columns on decimal point
+\usepackage{bm}% bold math
+\newcommand\fieldplotwidth{0.29}
+\usepackage{pstricks-add} 
+\usepackage{setspace}
+\usepackage{mathrsfs}
+\usepackage[a4paper, margin=0.5in]{geometry}
+\usepackage{listings}
+
+\usepackage{tabularx}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+
+\usepackage{algpseudocode}
+\usepackage{algorithm2e}
+\SetKwComment{Comment}{}{}
+\RestyleAlgo{ruled}
+\SetKwRepeat{Do}{do}{while}
+
+\usepackage{fancyhdr}
+
+\usepackage{xcolor}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{mystyle}{
+	backgroundcolor=\color{backcolour},   
+	commentstyle=\color{codegreen},
+	keywordstyle=\color{magenta},
+	numberstyle=\tiny\color{codegray},
+	stringstyle=\color{codepurple},
+	basicstyle=\ttfamily\footnotesize,
+	breakatwhitespace=false,       
+	breaklines=true,
+	captionpos=b,               
+	keepspaces=true,                
+	numbers=left,
+	numbersep=5pt,               
+	showspaces=false,                
+	showstringspaces=false,
+	showtabs=false,                
+	tabsize=2
+}
+
+\lstset{style=mystyle}
+
+\title{Policy and Value Iteration in Reinforcement Learning}
+\author{Pritam Giri}
+\date{\today}
+
+\begin{document}
+\pagestyle{fancy}
+\fancyhf{}
+
+\maketitle
+
+%\tableofcontents
+
+\section{Policy iteration}
+
+\begin{algorithm}
+	\caption{Policy iteration\label{algo:1}}
+	\KwData{State space $\mathcal{S}$, Action space $\mathcal{A}$, Reward function $r(s)$, discount factor $\gamma$, and $\epsilon$}
+	\KwResult{Optimal policy $\pi^\ast(a|s)$}
+	\Comment{Step 1: Arbitrary initialization of the value function, $V(s)$}
+	\Comment{Step 2: Randomly initialize policy, $\pi(a|s)$}
+	\Comment{Step 3: Compute transition probabilities $p(s^\prime|s,a)$}
+	\Comment{Step 4: {\color{blue}\textbf{Policy evaluation}} (compute converged $V(s)$ for a given $\pi(a|s)$)}
+		
+	$\Delta \gets 0$\;
+	\Do{$\Delta > \epsilon$}{
+		\For{each $s$ in $\mathcal{S}$}{
+		$v \gets V(s)$\;
+		{\color{cyan}$V(s) \gets r(s) + \gamma \sum_{s^\prime \in \mathcal{S}} p(s^\prime|s,a) V(s^\prime)$}\;
+		$\Delta \gets \text{max}(\Delta, \left|v-V(s)\right|)$\;
+		}
+	}
+	
+	\Comment{Step 5: {\color{blue}\textbf{Policy improvement}} (compute an improved policy based on the value function found in the last step)}
+	
+	$policy\_converged \gets true$\;
+	\For{each $s$ in $\mathcal{S}$}{
+	$old\_action \gets \pi(a|s)$\;
+	{\color{cyan}$\pi(a|s) \gets \text{argmax}_{a\in \mathcal{A}} \left[ \sum_{s^\prime \in \mathcal{S}} p(s^\prime|s,a) V(s^\prime) \right]$}\;
+	\If{$old\_action \neq \pi(a|s)$}{
+	$policy\_converged \gets false$
+	}
+	}
+
+	\Comment{Step 6:}
+	\eIf{policy\_converged}{
+	\Return $V^\ast(s)=V(s)$ and $\pi^\ast(a|s)=\pi(a|s)$
+	}{
+	$\text{go to the Policy evaluation step (Step: 4)}$
+	}
+\end{algorithm}
+
+
+\newpage
+
+\section{Value iteration}
+
+
+\begin{algorithm}
+	\caption{Value iteration\label{algo:2}}
+	\KwData{State space $\mathcal{S}$, Action space $\mathcal{A}$, Reward function $r(s)$, discount factor $\gamma$, and $\epsilon$}
+	\KwResult{Optimal policy $\pi^\ast(a|s)$}
+	\Comment{Step 1: Arbitrary initialization of the value function, $V(s)$}
+	\Comment{Step 2: Compute transition probabilities $p(s^\prime|s,a)$}
+	\Comment{Step 3: {\color{blue}\textbf{Value iteration}} (compute converged $V(s)$)}
+	
+	\Do{$\Delta > \epsilon$}{
+		\For{each $s$ in $\mathcal{S}$}{
+			$v \gets V(s)$\;
+			{\color{cyan}$V(s) \gets \text{max}_{a\in\mathcal{A}}\left[r(s) + \gamma \sum_{s^\prime \in \mathcal{S}} p(s^\prime|s,a) V(s^\prime) \right]$}\;
+			$\Delta \gets \text{max}(\Delta, \left|v-V(s)\right|)$\;
+		}
+	}
+	
+	\Comment{Step 4: Compute optimal policy}
+	
+	\For{each $s$ in $\mathcal{S}$}{
+		{\color{cyan}$\pi^\ast(a|s) \gets \text{argmax}_{a\in\mathcal{A}} \left[\sum_{s^\prime \in \mathcal{S}} p(s^\prime|s,a) V(s^\prime) \right]$}\;
+	}
+\end{algorithm}
+
+\section{Observations}
+
+\begin{itemize}
+	\item Policy iteration starts with a value function $V(s)$ and policy $\pi(a|s)$. Value iteration starts with a random value function $V(s)$ only.
+	\item Policy iteration requires less number of iterations to converge than value iteration.
+	\item Policy iteration is faster than the value iteration for any problem.
+\end{itemize}
+
+
+\end{document}

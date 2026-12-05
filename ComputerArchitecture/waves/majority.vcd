@@ -1,0 +1,62 @@
+$date
+   Mon Nov 23 07:25:45 2026 UTC
+$end
+$version
+    MyHDL 0.11.52
+$end
+$timescale
+    1ns
+$end
+
+  $scope module majority $end
+    $var reg 1 ! a $end
+    $var reg 1 " b $end
+    $var reg 1 # cin $end
+    $var reg 1 $ s $end
+    $var reg 1 % cout $end
+    $var reg 1 & c $end
+    $var reg 1 ' y $end
+    $scope module majority0 $end
+      $var reg 1 ! a $end
+      $var reg 1 " b $end
+      $var reg 1 # cin $end
+      $var reg 1 $ s $end
+      $var reg 1 % cout $end
+      $var reg 1 & c $end
+      $var reg 1 ' y $end
+    $upscope $end
+  $upscope $end
+
+$enddefinitions $end
+
+$dumpvars
+0!
+0"
+0#
+0$
+0%
+0&
+0'
+$end
+#10
+1&
+#20
+1"
+0&
+#30
+1&
+1'
+#40
+1!
+0"
+0&
+0'
+#50
+1&
+1'
+#60
+1"
+0&
+#70
+1&
+#80

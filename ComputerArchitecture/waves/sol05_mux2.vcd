@@ -1,0 +1,64 @@
+$date
+   Mon Nov 23 09:22:01 2026 UTC
+$end
+$version
+    MyHDL 0.11.52
+$end
+$timescale
+    1ns
+$end
+
+  $scope module sol05_mux2 $end
+    $var reg 1 ! a $end
+    $var reg 1 " b $end
+    $var reg 1 # s $end
+    $var reg 1 $ y1 $end
+    $var reg 1 % y2 $end
+    $scope module mux2_gates0 $end
+      $var reg 1 ! a $end
+      $var reg 1 " b $end
+      $var reg 1 $ y $end
+      $var reg 1 # s $end
+    $upscope $end
+    $scope module mux2_if0 $end
+      $var reg 1 ! a $end
+      $var reg 1 " b $end
+      $var reg 1 % y $end
+      $var reg 1 # s $end
+    $upscope $end
+  $upscope $end
+
+$enddefinitions $end
+
+$dumpvars
+0!
+0"
+0#
+0$
+0%
+$end
+#10
+1#
+#20
+1"
+0#
+#30
+1#
+1$
+1%
+#40
+1!
+0"
+0#
+#50
+1#
+0$
+0%
+#60
+1"
+0#
+1%
+1$
+#70
+1#
+#80

@@ -1,0 +1,95 @@
+$date
+   Mon Nov 23 07:25:44 2026 UTC
+$end
+$version
+    MyHDL 0.11.52
+$end
+$timescale
+    1ns
+$end
+
+  $scope module full_adder $end
+    $var reg 1 ! a $end
+    $var reg 1 " b $end
+    $var reg 1 # cin $end
+    $var reg 1 $ cout $end
+    $var reg 1 % s $end
+    $scope module full_adder0 $end
+      $var reg 1 ! a $end
+      $var reg 1 " b $end
+      $var reg 1 # cin $end
+      $var reg 1 % s $end
+      $var reg 1 $ cout $end
+      $var reg 1 & s1 $end
+      $var reg 1 ' c1 $end
+      $var reg 1 ( c2 $end
+      $scope module half_adder3 $end
+        $var reg 1 ! a $end
+        $var reg 1 " b $end
+        $var reg 1 & s $end
+        $var reg 1 ' c $end
+      $upscope $end
+      $scope module half_adder4 $end
+        $var reg 1 & a $end
+        $var reg 1 # b $end
+        $var reg 1 % s $end
+        $var reg 1 ( c $end
+      $upscope $end
+      $scope module or_gate0 $end
+        $var reg 1 ' a $end
+        $var reg 1 ( b $end
+        $var reg 1 $ y $end
+      $upscope $end
+    $upscope $end
+  $upscope $end
+
+$enddefinitions $end
+
+$dumpvars
+0!
+0"
+0#
+0$
+0%
+0&
+0'
+0(
+$end
+#10
+1#
+1%
+#20
+1"
+0#
+0%
+1&
+1%
+#30
+1#
+0%
+1(
+1$
+#40
+1!
+0"
+0#
+1%
+0(
+0$
+#50
+1#
+0%
+1(
+1$
+#60
+1"
+0#
+1%
+0(
+0&
+1'
+0%
+#70
+1#
+1%
+#80

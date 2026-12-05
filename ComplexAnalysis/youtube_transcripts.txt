@@ -1,0 +1,3377 @@
+
+0:00
+Hey! Can you cover complex analysis? [Chatters about people requesting complex analysis over the years]
+0:05
+Alright let’s do this. But why should anybody care about complex analysis?
+0:12
+Well, just like any other field of maths, it is beautiful, which is enough for pure
+0:17
+mathematicians, but for applied mathematicians, physicists, engineers and the like, there
+0:23
+are quite surprisingly lots of profound applications. It is very useful in solving differential
+0:30
+equations, because the real and imaginary parts of a complex function satisfy a really
+0:36
+important differential equation. This equation arises in many areas of physics, like electrostatics,
+0:44
+fluid dynamics, and heat conduction, but even if you are not solving this particular equation,
+0:50
+for any other DEs, a common trick is to use Fourier or Laplace transforms, which requires
+0:56
+tools in complex analysis.
+0:59
+If that’s not tantalising enough, it is connected to some popular math topics like
+1:04
+the fundamental theorem of algebra, and the Riemann hypothesis. Well, if even that is
+1:10
+not attractive enough, it allows you to show off! No, seriously, how would you evaluate
+1:15
+this integral? Using partial fractions would be a nightmare, but if we consider its complex
+1:22
+version, integrating on a complex plane, it becomes massively easier. And actually, these
+1:28
+are only applications that hopefully *most* of you would find interesting, but obviously
+1:33
+there are more! All I’m trying to say is that complex analysis is very powerful!
+1:40
+And so I am going to make a video series about complex analysis, and this is my plan. The
+1:46
+first one is this video, a preview of what’s coming next. Then a crash course on complex
+1:52
+numbers, so that we can all be on the same page, and then how to visualise complex functions,
+1:59
+and the messy stuff about complex functions. And then a particular kind of complex function,
+2:06
+the Möbius map, and the slick way of visualising it using the Riemann sphere. We can’t not
+2:12
+talk about complex differentiation, but it turns out that if we want to visualise integration,
+2:18
+we also have to know a bit of vector calculus first. But after all these, we are going to
+2:24
+see *some* of the applications mentioned, possibly in several videos.
+2:29
+However, I want to emphasise that it isn’t like this hasn’t been seen anywhere on YouTube.
+2:36
+Welch Labs made a series on complex numbers and functions, Möbius transformations were
+2:41
+illustrated more than 10 years ago in this video, Zach Star made a video on complex derivatives,
+2:47
+loads of people have covered vector calculus before, and actually, this whole series will
+2:52
+be very much from this amazing book called “Visual Complex Analysis” by Tristan Needham.
+2:59
+So think of this series as a more convenient compilation and *my* take and animation on
+3:05
+this subject. However, a little note that might be disappointing to the purists. This
+3:11
+video focuses much more on visual insights, and the rigour is not prioritised in the arguments.
+3:17
+By all means, make the arguments in the videos more rigorous! But in any case, I hope you
+3:23
+will enjoy the series ahead!
+3:25
+Thanks to these patrons, and as always, like and subscribe with notifications on, comment
+3:31
+and share the video as well! See you next time!
+
+
+
+
+Sarcastic and serious introductions
+0:00
+The most cliché motivation of complex numbers is to stare at this quadratic equation, and
+0:05
+say “Oh look, squares are always nonnegative, and if we add 1 to it, it is
+0:10
+surely positive, so this equation has no solution, and that’s why we invent a solution, called
+0:17
+i.” But the problem is that having no solution doesn’t mean we have
+0:22
+to invent one. If anything, it makes you think that mathematicians actively seek trouble,
+0:28
+addressing a problem that could be ignored, because having no roots is not a problem.
+0:34
+The actual problem arises when we try to solve this cubic equation with a general method.
+0:39
+By inspection, 4 is a totally legitimate root, because its cube is 64, and multiplying by
+0:47
+15 gives 60, and indeed 64 minus 60 minus 4 is 0, so 4 is indeed a root. But we might
+0:56
+want to work this out in a more systematic way than *inspection*. This can be done using
+1:02
+Cardano’s formula, and all we need to do is to substitute p and q, and this is what
+1:07
+we got. So we really have to come to terms with square root of negative numbers. Not
+1:13
+only that, we also need to know how to take cube roots with these weird stuff. This time
+1:20
+we can’t just ignore this, because THERE IS A ROOT: 4, and this was really what prompted
+1:27
+the study of complex numbers. [CHAPTER 1: Complex plane]
+1.1 Complex plane - Cartesian way
+1:34
+This is one way of representing complex numbers. i here denotes the square root of -1, called
+1:40
+the imaginary unit. a and b are plain old real numbers, and this time a is called the
+1:48
+real part, without the attachment of i, and b is the imaginary part, multiplying the imaginary
+1:55
+unit. In other words, both real and imaginary parts are real. So we need two real numbers,
+2:02
+a and b, to specify a complex number, which could naturally be put on a coordinate plane.
+2:09
+So this point, having coordinates (a,b), corresponds to the complex number a + bi. Because of this
+2:18
+correspondence, we can represent all complex numbers on a plane, called the complex plane.
+2:23
+We usually denote a complex number as z, which is why it can also be called the z-plane.
+2:30
+Now since a is the real part, b is the imaginary part, the horizontal axis is the real axis,
+2:38
+usually labelled as Re(z), and the vertical axis is the imaginary axis, usually labelled
+2:44
+as Im(z). However, this is only one way of thinking about this point - the Cartesian way. There
+1.2 Complex plane - Polar way (Intro)
+2:52
+is another - the polar coordinates. r here specifies the distance from the origin, called
+2:59
+the modulus, and denoted as the absolute value of z. Knowing the modulus is not enough, because
+3:06
+those on the circle all have the same modulus. So we also need to specify the angle theta
+3:13
+made with the horizontal, called the argument, and denoted as arg(z). However, this can spark
+3:21
+some arguments (pun very much intended). What if the point is down here? The modulus is
+1.3 Arguments about arguments
+3:28
+perfectly fine, but for the argument, would you go clockwise, registering as a negative
+3:34
+angle? Or would you still go counterclockwise all the way around, registering as a positive
+3:41
+angle? It really depends on your convention. I mean, technically, we could add another
+3:47
+2 pi radian to it whenever we want. As long as you have a clear convention and stick to
+3:52
+it, you are fine. In this case, the usual convention is to consider the negative argument. Essentially we want
+4:01
+the argument to be in the range (-pi, pi]. So on the upper half plane, we get a positive
+4:07
+argument, and on the lower half plane, we get a negative argument. The edge case is
+4:13
+the negative real axis. In this case, we say that the argument is positive pi. If we plot
+4:20
+the argument against the complex plane, this is what we get. So we can see that on the
+4:30
+positive real axis, the argument is 0. As we go along the upper half plane, the argument
+4:37
+increases up to positive pi. On the other hand, if we go to the lower half plane, the
+4:44
+argument decreases to negative pi. You can see that there is a massive drop-off on the
+4:49
+negative real axis, which is sometimes annoying. We will talk more about these problems in
+4:55
+the next video. For now, let’s go back to our normal complex plane. This is the Cartesian way of representing
+1.4 Interconversion
+5:03
+complex numbers, and this is the polar way. Using simple trigonometry on this right-angled
+5:10
+triangle, it is not difficult to see that a is r cos theta, and b is r sin theta. So
+5:18
+apart from writing z as a+bi, the other way is to use the modulus and the argument. As
+5:25
+we’ll see later, this bit can be further simplified. Anyway, this white box represents
+5:32
+how we know a and b from r and theta, but what about the other way around? Using Pythagorean
+5:39
+theorem, r can be quite easily found. And if we focus on this triangle, we can represent
+5:45
+tan theta as b/a, which seems to suggest that theta is arctan(b/a), or is it? [Vsauce music
+5:53
+plays] Remember that the argument is in the range (-pi, pi], but the arctangent function
+6:00
+only ranges from -pi/2 to +pi/2, so clearly something’s wrong.
+6:07
+But this isn’t *completely* wrong though. If we are in the right half plane, then this
+6:12
+is perfectly fine, because in this case, the range of theta matches exactly that of the
+6:18
+arctangent function. But what’s happening is that the ratio b/a is the same on this
+6:24
+line, but still the same even for points on the opposite side. But instead of having a
+6:30
+positive argument, we would have a negative one. Since the arguments differ by pi, in
+6:36
+this case, it should be the arctangent minus pi. Similarly, the ratio b/a is unchanged
+6:44
+even on the other side of the line, and since this formula is perfectly fine in the fourth
+6:50
+quadrant, and the argument should have been positive rather than negative, in the second
+6:55
+quadrant, the argument should be the arctangent plus pi. Coupled with the issue of that massive
+7:03
+drop-off, the argument function is not exactly the nicest function to work with, but we need
+7:10
+to deal with it. As a very quick recap, for any complex number, we have the usual Cartesian way of representation
+7:18
+in terms of its real and imaginary parts, but also the polar way of representation using
+7:24
+the modulus and the argument. And this box is the interconversion between the two ways
+7:30
+of representation. However, one thing before we close this chapter. Instead of thinking
+7:37
+about the complex number as a point, we can also think of it as a vector emanating from
+7:43
+the origin, and now we move on. [CHAPTER 2: EULER’S FORMULA]
+2.1 Euler's formula - classic proof
+7:51
+Euler’s formula is the gateway to study more about complex numbers. But to actually
+7:56
+derive it, it depends on how you define the exponential function. There will be three
+8:02
+proofs based on three definitions in this video. The most common definition would be
+8:08
+the power series. If this is how you define exponentials, this is the most classic way
+8:14
+to prove the formula. We basically group every other term together. And based on the definition
+8:29
+that i^2 = -1, we rewrite each bracket a little bit. And now we “recognise” that the first
+8:43
+series is that of cos theta, and the second series is sin theta, and so we have e^(i theta)
+8:50
+= cos theta + i sin theta. But this proof isn’t that illuminating, because why do
+8:57
+these series correspond to sines and cosines? To address this problem, people usually simply
+9:04
+*define* sines and cosines using these series, which, well, rigorously speaking isn’t a
+9:10
+problem, but how do these series even relate to the geometric characterisations of sines
+9:16
+and cosines? It isn’t impossible, but that’s a story for another time.
+2.2 Euler's formula - 2nd proof
+9:22
+So we turn to the second definition of the exponential, which uses its property related
+9:27
+to differentiation, namely, the derivative is simply i times itself, which is the basis
+9:34
+of a nice visual proof. Before explaining this proof, we need a little fact, which is
+9:40
+how we multiply a complex number by i. When a is multiplied by i, not too surprisingly,
+9:47
+we get ai; and when bi is multiplied by i, we get -b, because i^2 = -1. This means that
+9:56
+the point (a,b) is mapped to the point (-b,a) by multiplication of i. But there is a really
+10:04
+simple geometric illustration. This is the point (a,b), and after multiplying by i, we
+10:11
+will get here, (-b,a). If we add the vectors and the angle, it might be a bit clearer what
+10:19
+multiplication by i does. Yes, it is simply a counterclockwise rotation about the origin
+10:25
+by a right angle. And so we get onto the proof.
+10:31
+First of all, we need to understand what this derivative means. e^(i theta) can be thought
+10:36
+of as your position on the complex plane. But the position changes with theta, so the
+10:42
+changing positions create a trajectory. In this case, the trajectory isn’t random.
+10:49
+It is governed by this derivative equation, where the left hand side denotes the velocity
+10:54
+of a particle following the trajectory. The right side is the position vector, rotated
+11:01
+anticlockwise about the origin by a right angle. This relation, together with the fact
+11:07
+that when theta is 0, the exponential is 1, allows us to determine the trajectory.
+11:14
+So this is the complex plane. When theta is 0, it is 1, so the particle starts here. Since
+11:21
+the velocity is perpendicular to the position vector, the initial velocity points upwards.
+11:28
+So after a very small time, the velocity vector no longer points directly upwards, because
+11:33
+the position vector is no longer perfectly horizontal. In fact, as time goes on, the
+11:40
+trajectory is exactly a unit circle. Throughout the trajectory, the position vector has length
+11:46
+1, and so the speed is 1 throughout the journey, because the velocity is simply rotating the
+11:52
+position vector with no stretching. So after time theta, the distance travelled is precisely
+12:00
+theta, and so by definition of angles in radian, the argument of this point is exactly theta.
+12:08
+Because this point is e^(i theta), we finally get that e^(i theta) = cos theta + i sin theta,
+12:16
+Euler’s formula! This amazing proof was in “Visual complex analysis” mentioned in the previous video,
+12:24
+and also adapted by 3Blue1Brown in this video. So this proof uses the second definition of
+12:31
+the exponential. There is actually a third proof, using the limit definition, but I am
+12:37
+going to put this off until later where we develop an even better intuition of complex
+12:42
+numbers. But let’s consider the case where theta is pi, then cos pi = -1, and sin pi
+12:50
+= 0, and so e^(i pi) = -1. This is usually called Euler’s identity, which is often
+12:59
+considered the most beautiful equation. [CHAPTER 3: OPERATIONS OF COMPLEX NUMBERS]
+3.1 Operations - addition/subtraction
+13:06
+How do we manipulate these complex numbers then? Let’s start with addition and subtraction,
+13:12
+which is what you will expect. Adding two complex numbers simply means adding the real
+13:17
+and imaginary parts separately. Similarly, subtracting two complex numbers means subtracting
+13:24
+the real and imaginary parts separately. On the complex plane, adding two complex numbers
+13:30
+is the same as adding two vectors together, so you either shift one of the vectors, or
+13:36
+apply the parallelogram rule to get the sum. If we are considering the difference, then
+13:42
+this is simply the relative position of z_1 from z_2. We simply translate so that it is
+13:48
+emanating from the origin, and now z_1 - z_2 is the tip of the vector. So addition and
+13:56
+subtraction of complex numbers are rather easy. Just one more thing: by normal triangle
+14:02
+inequality on this triangle, we get the modulus of the sum is smaller than the sum of the
+14:08
+moduli, and now let’s get onto multiplication. To multiply two complex numbers, expand normally, treating i as just another variable, but then
+3.2 Operations - multiplication
+14:19
+note that i^2 = -1, and separate the real and imaginary parts. This looks rather complicated.
+14:28
+Is there a better way to do it? Remember that in the first chapter, we have looked at the polar way of representing complex numbers. Now we know that the bracket is precisely
+14:38
+e^(i theta), because of the Euler’s formula presented in the second chapter. So now, if
+14:44
+we represent the two complex numbers in this form, multiplication becomes a lot easier:
+14:51
+the non-exponential parts multiply, and multiplying exponentials become addition in the exponent.
+14:59
+In other words, we multiply the modulus, and add the arguments together, well technically,
+15:05
+not necessarily just adding, because while theta_1 and theta_2 are in the range for argument,
+15:11
+it isn’t necessarily the case that the sum is in the range. This equation is still true,
+15:18
+just that the thing inside the exponent is not necessarily the *argument*. The argument
+15:23
+could differ from this by multiples of 2pi. [IMPORTANT CAVEAT]
+15:29
+On the complex plane, how do we multiply two complex numbers? To do that, we identify where
+15:35
+1 is, and construct a triangle with the origin, 1, and z_1 as the vertices. We then rotate
+15:43
+the triangle so that the correct side aligns with z_2, and then stretch it so that that
+15:49
+side perfectly matches the vector representing z_2, and the tip would represent the product!
+15:55
+And I encourage you to think for yourself how this interpretation is related to the previous equation we have talked about. And we now consider conjugation. The complex conjugate
+3.3 Operations - conjugation
+16:07
+of any complex number is simply obtained by negating its imaginary part. In this video
+16:14
+series, I am going to use a bar above to denote complex conjugation. The geometric intuition
+16:21
+is not too difficult to grasp either. For any complex number z, its conjugate is simply
+16:28
+its reflection across the real axis, which gives us another way of looking at it.
+16:34
+Since we can always write a complex number in terms of its modulus and argument, let’s
+16:39
+see what the corresponding information for z bar might be. A simple reflection doesn’t
+16:45
+change the modulus, but the argument changes from positive to negative, and so z bar is
+16:51
+actually r e^(- i theta), so this is another way of thinking about conjugation. With all
+16:59
+these, let’s consider the product of z and its conjugate. The algebraic way would be
+17:05
+to first write z in its Cartesian form. Then the product can be written this way, and through
+17:11
+some basic algebraic manipulations, we get that it is equal to a^2 + b^2. But looking
+17:18
+back at the form of z, it is simply the modulus squared! This simply came from applying the
+17:24
+Pythagorean theorem. The other approach would be to write z in the polar form. Then from
+17:30
+what we discussed, the conjugate has its argument negated, and the exponentials cancel each
+17:37
+other, and we get, again, modulus squared, and this will be the inspiration for division
+17:43
+of complex numbers. When it comes to division, the Cartesian form is quite messy. We first multiply both numerator
+3.4 Operations - division
+17:52
+and denominator by the same complex number, namely the conjugate of the original denominator,
+17:58
+because now the denominator would be real, which is simply modulus squared. The numerator,
+18:05
+however, is a mess, but this is only the product of two complex numbers, which we knew how
+18:11
+to deal with. To be honest, this expression is quite disgusting, but sometimes we do need
+18:18
+to know *how* to divide complex numbers this way. The much better way would be to write
+18:24
+everything in polar form. Quite similar to multiplication, the result is rather nice.
+18:30
+We divide the moduli, and subtract the arguments, well, again technically, the argument isn’t
+18:36
+simply the difference: it could be different up to multiples of 2 pi.
+18:41
+On the complex plane, how do we divide two complex numbers? We first construct a triangle
+18:46
+with z_1, z_2, and the origin as vertices, then rotate it so that the side originally
+18:53
+corresponding to z_2 is aligned with the positive real axis. Then stretch or squish it so that
+18:59
+the vertex on the real axis goes to 1. And then the tip would represent the quotient!
+19:05
+Again, I encourage you to think about how this is related to the formula we described earlier. As a fun little exercise, consider these products or quotients, and see how these
+19:17
+are actually related to calculation of pi. More details in this video.
+3.5 Operations - exponentiation
+19:23
+The final boss is a complex number to the power of another complex number. To do that,
+19:29
+we need to know both exponentiation and logarithm, but let’s tackle exponentiation first. Given
+19:36
+z in this Cartesian form, what is the value of e^z? Well substitute normally into the
+19:43
+expression, and simply separate the real and imaginary parts. If you really want, we can
+19:49
+further rewrite e^(iy) using Euler’s formula. But let’s focus on this second step. Isn’t
+19:56
+this similar to the polar form of a complex number? So the modulus is precisely e^x, and
+20:03
+y is the argument, well again, only up to multiples of 2 pi.
+20:08
+And that could directly lead to how we define logarithms. If we have e^z to be in polar
+3.6 Operations - logarithm
+20:14
+form, how do we find out z? Well, just like what we said on the left, the modulus is e^x,
+20:21
+and so x is the usual real natural logarithm of r, but what about y? As we saw just earlier,
+20:29
+it should be the argument, right? Well, actually it could be the argument plus any multiple
+20:34
+of 2 pi, so does this mean that the logarithm of w, which is z, or x + iy can take a lot
+20:42
+of different values? Usually, we only want one of the answers, and we choose the one
+20:48
+such that the imaginary part is in the range (-pi, pi], so really, it is just the argument
+20:55
+of w. So with that, let’s give a very simple example.
+21:00
+The logarithm of -1 is then the natural logarithm of its absolute value, 1, plus i times the
+21:08
+argument, which is pi in this case, which means it is i pi. And finally, we see how
+21:13
+we do complex exponents. This is completely analogous to the real case, using both logarithm
+21:20
+and exponentiation. For instance, to calculate i^i, we have to substitute z and w to be i
+21:28
+in the definition, and recall the logarithm of complex numbers explained just now. We
+21:34
+can calculate the logarithm of i, and after slight manipulation, we get e^(-pi/2), a real
+21:42
+number! And transcendental as well! But before we wrap this chapter up, we need to revisit
+21:49
+conjugation. Recall that if z = a + bi, then its conjugate is a - bi. Let’s say we now only know z
+3.7 Operations - sine/cosine
+21:59
+and z bar, and how do we find a and b, the real and imaginary parts of z? This is a relatively
+22:07
+simple system of equations to solve, and you could and should verify these formulas. A
+22:13
+more geometric way is to consider the complex plane. The real part is the average position
+22:19
+of z and z bar, while the difference of z and z bar has length twice the imaginary part
+22:26
+of z, but since the vector points vertically upwards, the difference is purely imaginary,
+22:33
+so we have to divide by i. Now let’s get back to Euler’s formula. cos theta is the real part, sin theta is the
+22:42
+imaginary part, and since its conjugate is simply e^(-i theta), just like what we did
+22:48
+a moment ago, we can write cos and sin theta in terms of the exponentials. However, from
+22:55
+the way we established it, this is only true when theta is real. So these formulas only
+23:02
+make sense when theta is real, but we *define* cosine and sine of complex numbers using these
+23:09
+formulas so that they remain true even when theta isn’t real, because now we know how
+23:15
+to take e to any complex power. A final thing about conjugation, which is also a sort of summary of this chapter. Conjugation
+23:25
+has all these properties, which looks a lot, but basically they say that the operations
+23:31
+we have covered in this chapter work the same way in the reflected world, because conjugation
+23:36
+is just reflecting in the real axis, and I do encourage you to verify all these properties
+23:41
+of conjugation, not just algebraically, but also geometrically whenever you can. But in
+23:48
+any case, these four types of operations are the major ones talked about in this long chapter.
+23:55
+[Chapter 4: de Moivre’s theorem] Previously, we mentioned that if we multiply the complex numbers, we simply have to multiply
+4.1 de Moivre's theorem - intro
+24:05
+their moduli and add up the arguments. So if we multiply n of them, we have a similar
+24:10
+procedure, still multiplying their moduli, and adding up the arguments, and so in particular,
+24:17
+if all the moduli are 1, then we only get the adding arguments bit, and if we further
+24:23
+assume that all the arguments are the same, being theta, then we get this: multiplying
+24:30
+e^(i theta) by itself n times is e^(i n theta). Using Euler’s formula, we can rewrite the
+24:37
+exponentials in the Cartesian form, and this is de Moivre’s theorem. Note that n has
+24:44
+to be an integer. But why dedicate an entire chapter to this theorem? Remember that in
+4.2 de Moivre's theorem - nth roots
+24:50
+the very beginning, the reason to start the study of complex numbers was the appearance
+24:55
+of these square roots, but we also need to deal with the cube roots. And de Moivre’s
+25:01
+theorem is going to be involved in finding cube roots because it is generally useful
+25:07
+in finding nth roots of 1. Let’s make de Moivre’s theorem slightly more useful. We consider the nth power of
+25:15
+a more general complex number, so we also have the modulus to consider, but the added
+25:21
+modulus only changes the modulus of the result to r^n. Technically, the above is *the* de
+25:29
+Moivre’s theorem, but since the bottom one is just one step away, let’s call the bottom one de Moivre’s theorem from now on. The nth roots of 1 satisfy this equation by definition,
+25:41
+and 1 could be represented in this polar form. Now compare it with the right hand side. Here,
+25:47
+the modulus is 1, so r^n = 1, and n theta = 0. For the first equation, r is the modulus,
+25:56
+so it has to be real and positive. As long as n is not 0, there is only one solution:
+26:03
+r = 1. What about the other equation? Well again, as long as n is not 0, theta can only
+26:10
+be 0. Since ultimately x is r(cos theta + i sin theta), by substituting the values of
+26:17
+r and theta, x equals 1, which definitely isn’t surprising at all.
+26:24
+However, that is not the only way to write 1. The angle could also have been 2 pi, or
+26:29
+4 pi, or 6 pi, or in general, 2k pi, where k is an integer. With these new representations,
+26:36
+the first equation about the modulus wouldn’t change, but the second equation would change,
+26:42
+because now, n theta is not just 0 anymore, but any multiple of 2pi, and so theta is 2k
+26:50
+pi / n, which means that the nth root can actually have a lot of different possible
+26:56
+arguments. Well, actually exactly n of them, namely, from when k = 0 all the way to n-1,
+27:04
+and these n different answers are called nth roots of unity. How do these roots of unity
+27:11
+look on the complex plane? Well, when n=1, there is only one root, namely 1, and when
+27:18
+n gets large, it’s easier to see the pattern of these roots of unity: they all lie on the
+27:25
+unit circle and are evenly spaced across the circumference. Usually, the first one above 1 is important, denoted by zeta with subscript n, because
+27:37
+now, all of the other roots are powers of zeta_n. So instead of using this procedure
+27:42
+to find all nth roots, say, if we want to find cube roots of 2 + 11i, we only need to
+27:49
+find one of them, and then the others are obtained by multiplying powers of zeta_3.
+27:55
+Why? When we actually consider the solutions cubed, we then have (2+i)^3, with an additional
+28:02
+factor, but by definition, zeta_3 cubed is 1, so all these roots cube to the same place.
+28:11
+This means there are three cube roots, but sometimes we have a preferred or a standard one. How do we choose? Well, we simply consider their arguments, compared with the complex
+28:23
+number we want to take the cube root of, remembering that argument lives in the range (-pi, pi].
+28:29
+Then we choose the one with the argument exactly a third of the original. In this case, we
+28:36
+choose 2+i with an argument exactly a third of the original, and this choice using the
+28:43
+arguments is called the principal cube root, and this is just one of the shenanigans of
+28:48
+de Moivre’s theorem. There is another, which is to prove Euler’s formula. Wait, what? In this video, we have literally derived de Moivre’s theorem from Euler’s
+4.3 de Moivre's theorem - Euler's formula 3rd proof
+28:58
+formula, and now you want to derive Euler’s formula from de Moivre’s theorem? This is a circular argument! BUT there is a way out *if* we didn’t use the Euler’s formula
+29:09
+in the first place! In fact, it is possible to only use compound angle formulas and induction,
+29:16
+which does not rely on Euler’s formula at all, so this is not really a circular argument.
+29:22
+The bottom right to left implication is what the remainder of this video is about. The
+29:28
+proof would start from the limit definition of the exponentials. Let’s look at how this limit definition works visually. First of all, we identify
+29:39
+where 1 and 1 + i theta / n are. We have chosen n to be 2 for now. We then construct a triangle
+29:47
+with 0, 1 and 1 + i theta /2 as vertices, and as we have illustrated before, rotate
+29:55
+and stretch the triangle to get its square. But that is only the case when n = 2, we should
+30:01
+increase the value of n, and these triangles together gradually become a sector. But how
+30:08
+do we explain this phenomenon? Well let’s focus on a very tiny bit of the picture before
+30:14
+we draw all the triangles. Let’s add a part of the unit circle. While this point is not
+30:20
+exactly on the circle, it will be closer and closer when n increases. Since the distance
+30:27
+here is theta / n, the angle subtended, by definition of radians, would also be theta
+30:34
+/ n. So we can say that it is approximately cos theta / n + i sin theta / n, equal in
+30:43
+the limit. Now e^(i theta) being the limit of nth power of (1 + i theta / n) can be rewritten
+30:52
+like this. By de Moivre’s theorem, the angle is multiplied by n, so the limit is cos theta
+30:59
++ i sin theta: Euler’s formula! This proof was again in “Visual complex analysis”
+31:05
+mentioned before, and also mentioned by Mathologer in this video.
+31:10
+And that’s it! We have covered, quite comprehensively, the basics of complex numbers. And this video
+Outro
+31:17
+is mostly made so that it is a reference for viewers for any of my future videos. In case
+31:24
+you’re new here, this is part of a video series on complex analysis, and we have gone
+31:29
+through two of them. The next video will focus on all sorts of complex functions, where you
+31:35
+might see stuff like this! If you think you know what this is, comment below! Thanks to
+31:41
+these patrons, and as always, like and subscribe with notifications on, comment and share the
+31:46
+video as well! See you next time!
+
+
+Introduction
+0:00
+Visualising a function usually means plotting a graph. For each point, we record an input
+0:06
+and the corresponding output under the function f, but what if both input and output are complex
+0:13
+numbers? As said in the previous video, a complex number is represented with a complex
+0:19
+plane, a 2-dimensional object, so both the input and output are 2-dimensional, which
+0:25
+means we actually need 4 dimensions to properly graph it. We live in a 3D world, so how do
+0:33
+we visualise a complex function then? There are, actually, at least 5 ways of doing it.
+0:41
+Of course, different methods have their own pros and cons, but I want you to leave a comment
+0:46
+on which is your favourite. In this video, I’m going to briefly explain what these
+0:52
+methods really are, then use some examples to illustrate how they are used to visualise
+0:58
+complex functions. First, let’s see what is “domain colouring”.
+Domain colouring
+1:04
+[Domain colouring]
+1:06
+For this method, we basically treat the complex plane as a canvas for us to paint a picture.
+1:13
+For a complex function, each point on the complex plane is the input, and we need to
+1:19
+find a way to represent the output. Let’s say 1+i is mapped to 3-4i, then at the *position*
+1:28
+1+i, we colour it with a colour that represents 3 - 4i. The question is what should be the
+1:36
+colour? Well, we can refer to a colour wheel. With the appropriate real and imaginary axes
+1:43
+drawn, and rescaling, 3 - 4i is here, which corresponds to a bright pink colour, so we
+1:51
+should colour this point bright pink as well. Then repeat this for all the other points,
+1:57
+and we are done.
+1:59
+But what was that colour wheel in the first place? The first thing to note is the hue,
+2:05
+from red, to green, to blue, then back to red again. Because of the periodicity, this
+2:11
+naturally corresponds to the argument of the output, and the modulus is represented by
+2:17
+another attribute of colour, in this case, the lightness. Basically, in the middle, the
+2:23
+colour is black because there is 0 lightness, and as the modulus increases, it becomes whiter
+2:30
+and whiter. This is convenient because a black spot is precisely where the function is 0,
+2:38
+and the white spots are where the function is shooting off to infinity.
+2:42
+For example, in this domain colouring plot, can you find out the zeros of the function?
+2:49
+[wait 3 seconds] Well the black spots are here. What about the places where the function
+2:57
+blows up? [wait 3 seconds] Well the white spots are here. So if you are particularly
+3:06
+interested in zeros and “infinities”, then it is a nice way of visualisation. By
+3:12
+the way, this particular black spot is quite different from the other two. Can you figure
+3:19
+out, visually, what is the difference? And could you explain this difference if the function
+3:25
+is given like this? Don’t worry if you don’t know the answers - it is completely optional,
+3:31
+but if you do, leave a comment down below!
+3:34
+[3D plots]
+3D plots
+3:37
+The second way would be 3D plots. For any complex function having its input and output,
+3:44
+originally, we would want to plot points like these. The first two represent the input,
+3:50
+x + iy, and the last two represent the output, u + iv. But we are 3D creatures, so we need
+3:59
+to sacrifice one coordinate, and plot these points instead. The missing coordinate, in
+4:06
+this case, the imaginary part of the output, is represented by the colour. For this reason,
+4:12
+let’s call the resulting plot the Re-Im plot. For instance, this is the Re-Im plot
+4:19
+of the exact function we have seen before. These two spots are where the function shoots
+4:25
+off to infinity, but the zeros of the function are not as obvious. Even if we rotate the
+4:31
+surface a little bit, it is not immediately obvious where the zeros are.
+4:37
+But let’s take a step back - why do we have to sacrifice the imaginary part in particular?
+4:43
+We could have coloured the real part instead, making it the Im-Re plot. We can also instead
+4:50
+keep the modulus of the output, and the argument is represented by colour. If we do this, we
+4:57
+can call it the Mod-Arg plot. If we do the Mod-Arg plot of the same function, we get
+5:03
+this. Again, the infinities are quite obvious, but this time, the zeros are a bit more obvious
+5:10
+as the lowest possible points of the plot, which is somewhat close to the feature of
+5:16
+domain colouring. However, the previous Re-Im plot isn’t completely useless. As I said
+5:23
+in the introductory video, both real and imaginary parts of a nice complex function satisfy an
+5:30
+important differential equation, and we call such a function harmonic, and so the Re-Im
+5:37
+plot visualises the contours of a harmonic function, which is still important.
+5:44
+[Vector fields]
+Vector fields
+5:46
+Alright, we get on to the third method - vector fields. The rationale is similar to domain
+5:53
+colouring. Again, we have a complex function with its input and output, but this time instead
+6:00
+of colours, we use vectors to denote the output. Let’s reuse the example where 1+i is mapped
+6:08
+to 3-4i. The point at the position 1+i should be attached with the vector corresponding
+6:17
+to 3-4i. However, unlike domain colouring, we can’t do this to all the other points.
+6:25
+If we do, this is the result. You can’t see anything. Instead we only consider a small
+6:32
+number of points on regular intervals. But well, some vectors are way too long to clutter
+6:40
+up the plot, so we need to standardise the size, and the missing information about the
+6:46
+length can be represented as colour in this more refined vector plot.
+6:51
+A slight variant is obtained when we consider this as a velocity field, so a particle would
+6:58
+follow a trajectory whose instantaneous velocity is dictated by the vector plot. If we do that
+7:05
+to a lot of particles, the result is this: a streamplot. This can be made more dynamic
+7:12
+by particle animations, but what’s more interesting is the Pólya vector field. Instead
+7:18
+of plotting f(z) directly, we plot its conjugate. Why? The resulting flow is physical: more
+7:26
+specifically, it represents an inviscid, incompressible, irrotational flow. Mathematically, for nice
+7:34
+complex functions, the divergence and curl of the Pólya vector field is 0, but we will
+7:40
+talk about it much later on in the video series. For now, let’s go to the fourth visualisation
+7:47
+method.
+7:49
+[z-w planes]
+z-w planes
+7:52
+This z-w plane method is exactly the same as the transformation I have talked about
+7:57
+in the Jacobian video. Let’s say, again, 1+i is mapped to 3-4i. So the point at the
+8:05
+position 1+i, under f, would need to move to 3-4i. Since usually we denote z is the
+8:14
+input, and w as the output of a complex function, the input is called the z-plane, output the
+8:22
+w-plane. Let’s see what the squaring function looks like. We first construct the z-plane
+8:29
+with these gridlines, and here we go. The result is the w-plane. The most noticeable
+8:36
+feature of this method of visualisation is that these angles at intersections are still
+8:42
+right angles. The only exception is this - the angle doubles to 180 degrees. This is not
+8:50
+a coincidence, but again, the explanation is going to have to wait.
+8:55
+However, you might have a question: the z-plane is always going to be the grids, so why bother?
+9:02
+We can simply draw the w-plane. You might expect my response to be that the transformation
+9:09
+animation was great, which it is, but that’s not it. I could have chosen any transformation
+9:15
+- just that in this case, the most natural transformation is to let the exponent go smoothly
+9:22
+from 1 to 2, but that’s not the only choice. This is another choice of transformation that
+9:29
+is also quite smooth. My point is, that’s right: only the resulting w-plane is important.
+9:37
+But the z-plane is important in the following way if we don’t use the whole complex plane.
+9:44
+For instance, what happens to a circle if we apply this function instead? By the way,
+9:50
+this function is called the Joukowsky transform. Can you guess what the image of this circle
+9:56
+would be? Just guess.
+9:58
+Let’s see the answer. (wait 2 seconds) In case you haven’t noticed, this looks like
+10:03
+an airfoil. The result is called Joukowsky airfoil. Historically, this is a good tool
+10:10
+to understand the aerodynamics around an airfoil, because airflow around a circle is relatively
+10:17
+easy, while directly studying the flow around the airfoil is much harder. More specifically,
+10:24
+given a circle, the potential flow around it is a standard problem in fluid dynamics,
+10:30
+and we can apply the Joukowsky transform to find the fluid flow around the airfoil, which
+10:36
+is a complicated shape. That’s probably too much of a tangent, but my point is that
+10:42
+z and w planes are both useful when we want to see the image of a subset of the plane.
+10:50
+And we get to the final way of visualisation.
+Riemann spheres
+10:53
+[Riemann sphere]
+10:57
+This method is very similar to the previous one. We have the input sphere, the z-sphere,
+11:03
+and the w-sphere being the output under the function f. Essentially, a point on the sphere,
+11:10
+somehow representing a complex number z, is mapped to f(z), represented by another point
+11:17
+on the sphere. The only thing we need to know now is how complex numbers are represented
+11:23
+on the sphere.
+11:25
+In the 3D space, we consider the x-y plane as the complex plane, and the sphere is actually
+11:31
+a unit sphere centred at the origin. Now consider the top point as the light source shining
+11:38
+onto the complex plane, so this point on the sphere would cast a shadow on the complex
+11:44
+plane. That shadow point is the corresponding complex number. However, calling it a shadow
+11:52
+isn’t entirely accurate, because a point in the southern hemisphere wouldn’t really
+11:57
+cast a shadow on the plane, rather, the reverse. What I mean is that a point on the plane casts
+12:04
+a shadow on the sphere instead. But still, that point on the plane is the corresponding
+12:11
+complex number. That means, basically, we can identify the entire complex plane with
+12:18
+the sphere, but without that light source, because that light source wouldn’t cast
+12:23
+a shadow.
+12:24
+With that, let’s take a look at how the squaring function looks like. (Wait 2 seconds)
+12:30
+Again you might be able to notice that the angles are right angles, but it might be less
+12:36
+obvious that near the south pole, the angles double. And you might also realise that the
+12:42
+south pole corresponds to 0 as a complex number. Remember that for the same function, in the
+12:50
+z-w plane example, the angles at 0 also double. So in terms of angles, these two methods are
+12:57
+very similar. However, in fact, angles at the north pole also double. It’s just that
+13:05
+this point doesn’t correspond to any complex number. But it’s a little troublesome to
+13:10
+always exclude the north pole, so we correspond this point to something called infinity, and
+13:16
+we can do arithmetic with it in a very precise sense, but that will have to wait until we
+13:23
+talk about Möbius maps.
+13:25
+So, out of the five methods, which one do you like the most? Let me know in the comments!
+13:32
+Before you go, I just want to say that these animations do take a huge amount of time and
+13:37
+effort, so if you want to and can afford to, please consider supporting on Patreon, where
+13:43
+you will see the video at least 24 hours before it goes public. The next video will continue
+13:49
+complex function visualisation, tackling specific common functions, and finding some possible
+13:56
+problems with them. In any case, if you are new here, consider subscribing with notifications
+14:02
+on, liking the video, and of course, do comment and share the video as well! See you next
+14:08
+time!
+
+
+Intro
+0:00
+I finally got my first sponsor! Thanks Brilliant for sponsoring the video, and head over to
+0:05
+brilliant.org/mathemaniac to get started for free with their interactive lessons.
+0:11
+1/0 is usually undefined, but why not define it? In some specific situations, it makes
+0:20
+*more* sense to define this to be infinity than leaving it undefined. One of those situations
+0:26
+is Möbius maps, which are functions of the form (az + b)/(cz + d), where a,b,c,d are
+0:35
+some complex constants and we are going to impose that ad - bc is not zero. This restriction
+0:43
+ensures that if c is 0, d cannot possibly be 0; otherwise ad - bc would be 0. As a result,
+0:53
+in this case, the denominator would never be 0, and we have a nice linear function.
+0:59
+However, if c is not zero, then we have a problem because the denominator could be 0.
+1:07
+This happens precisely when z = - d/c, and in that case, we define f(-d/c) to be infinity.
+1:17
+However, we would also define f(infinity) to be a/c, essentially the limit of the function
+1:25
+when z tends to infinity. Back to the c=0 case, we also define f(infinity), this time
+1:34
+the value being infinity. These different cases can essentially be summarised as f(infinity)
+1:41
+is a/c, and anything non-zero divided by 0 is infinity. The reason why this condition
+1:49
+is required would be shown later. Now you might be asking a question: why do we need
+1:55
+to torture ourselves by letting infinity into the picture? Well, I don’t know. Mathematicians
+2:00
+sometimes want to torture themselves. Just kidding, or am I? [Vsauce music]
+2:06
+By the end of this video, hopefully you can see the reason why sometimes treating infinity
+2:12
+as a number isn’t so bad. During the course of the video, we will first have a good intuition
+2:19
+of Möbius maps in 2D; then to 3D where Möbius maps can be more naturally explained. Let’s
+2:27
+first focus on a special case: 1/z, or if you prefer, a,b,c,d are 0,1,1,0 respectively.
+2:36
+[CHAPTER 1: The 2D perspective]
+Chapter 1: The 2D perspective
+2:42
+If we write z in its polar form, then its inverse can be written down pretty easily.
+2:48
+Now let’s see what this really means. Negating the argument means reflecting across the real
+2:55
+axis. But what about inverting the radius? This is a classic transformation in Euclidean
+3:01
+geometry: inversion with respect to the unit circle. If you watched this previous video
+3:08
+on Problem of Apollonius, you know some properties of inversion, but here is a quick recap. The
+3:15
+official definition of inversion is that given a point and a circle, we construct a ray from
+3:22
+centre to that point. Somewhere along this line there is a point where the product of
+3:29
+the distances from the centre is the square of the radius of the circle. In our case,
+3:35
+we are dealing with a unit circle, so the radius squared is 1, and so the moduli really
+3:41
+are inverses. But this is the more general case.
+3:46
+We can also invert any other object like a circle. That means, for any point on the circle,
+3:53
+we can invert that point, and do the same for all the other points. The result is still
+3:59
+a circle! In fact, in general, circles *always* map to circles, if we think of straight lines
+4:06
+as a special kind of circle with infinite radius. A brief explanation of this fact was
+4:12
+given in this video. But rather than treating straight lines as circles with infinite radius,
+4:19
+think of it this way. This green line is the image of the blue circle under inversion.
+4:26
+The reason why the image is not a traditional circle is that the blue circle passes through
+4:32
+this red dot, the centre of this yellow circle we are inverting with respect to.
+4:38
+Now what does this point invert to? By definition, the image distance b is radius squared over
+4:46
+a. At the centre, the original distance a is 0, so b would be something over 0, which
+4:53
+is infinity, so the image is infinitely far away. By abuse of notation, we call that image
+5:00
+point infinity as well. So a circle passing through this red centre maps to another circle
+5:08
+passing through the image of the red centre, which is infinity. I know that this all sounds
+5:13
+ridiculous, but I promise that when we get to 3D, everything will make a lot more sense.
+5:20
+Anyway, the main takeaway is that under inversion, circles are mapped to circles, if we accept
+5:27
+that straight lines are just circles passing through infinity. However, there are way simpler
+5:34
+transformations that have the same property.
+5:38
+For instance, translation obviously maps circles to circles. Rotation also works. And reflection.
+5:52
+And enlargement and shrinking. So all these transformations preserve circles, and of course
+6:02
+any combination of these would as well. The combinations of all these are precisely the
+6:09
+Möbius maps and their conjugate, but let’s focus on Möbius maps, i.e. why are Möbius
+6:16
+maps just some combinations of these? First, we said before that the complex z^{-1} is
+6:23
+just a combination of reflection and geometric inversion, so this operation does map any
+6:30
+circle to some other circles. Then all we need are some algebraic manipulations. The
+7:00
+reason we do this is to see that Möbius maps are just first, translation by the complex
+7:07
+number d/c; then by putting it in the denominator, it is the complex inversion. Then we multiply
+7:15
+by some complex number, which is some stretching or squishing and rotation. Finally, we do
+7:22
+another translation. All these operations preserve circles, so Möbius maps have to
+7:29
+preserve circles as well.
+7:32
+Now since some of you want me to put in some exercises in videos, here are something to
+7:37
+ponder: This decomposition only makes sense if c is not 0, so what happens if c is 0?
+7:46
+In the beginning of the video, I said we need ad - bc not equal to 0, can you see why now?
+7:55
+There is a final question, which is more difficult: this shows that any Möbius map is a combination
+8:02
+of these five transformations , but do we need all five? Is it possible that rotation
+8:09
+might just be some weird combination of translation and inversion, or something like that? Leave
+8:15
+your answers in the comment below!
+8:18
+Anyway, when you see these transformations, you should expect the end result to be all
+8:24
+circles. Otherwise, there must be something wrong. However, the transformation looks a
+8:31
+bit too complicated to understand - is there an easier way? Yes! But before we get into
+8:37
+that, we have to learn geometric inversion a lot better.
+8:42
+[CHAPTER 2: More about inversion]
+Chapter 2: More about inversion
+8:47
+This chapter will establish several properties of inversion, but I’m only going through
+8:52
+the sketch of the proofs, because ultimately the last property is the only one that we
+8:57
+will need. To be honest, in general, proving a big theorem is like going through an unfamiliar
+9:03
+route towards a destination. A lot of times, proofs are either like really small step-by-step
+9:09
+instructions, which in some cases are really needed, but it quickly drains your motivation;
+9:15
+or the proofs are way too big of a leap, like in the memes where proofs of big theorems
+9:20
+are left as an exercise. The better way, I think, is to place some reachable checkpoints
+9:27
+along the way, not too far or close from each other; and more importantly, telling you ahead
+9:33
+of time the checkpoints you are going to get to, and then if needed, provide the step-by-step
+9:40
+instruction. This will keep you motivated, because you know what to look forward to.
+9:46
+Anyway, enough with the rant, this would be the really big picture, and we will have smaller
+9:51
+checkpoints along the way. Don’t worry about fine details in the first go, and feel free
+9:57
+to pause at any point.
+10:00
+First up, we have a big word here: “anticonformal”, which means that given any two intersecting
+10:07
+curves, when you do the geometric inversion, we have another pair of intersecting curves,
+10:14
+and importantly, the angles remain unchanged after inversion. However, if we distinguish
+10:21
+the curves, like here when same-coloured curves are images under inversion, and we assign
+10:28
+orientation of angles, like here measuring from green to blue clockwise, then after inversion,
+10:36
+it goes from green to blue *anti*clockwise, and so inversion reverses orientation of the
+10:43
+angles. Being “anticonformal” is just a succinct way of saying both angle-preserving,
+10:51
+and orientation-reversing.
+10:53
+But why is inversion anticonformal? Ultimately, the intersecting curves are characterised
+11:00
+by their tangents at intersection, so we can just focus on this case. The good thing is
+11:07
+that we know what lines get mapped to, namely circles passing through the centre. To check
+11:14
+that this angle is the same as the original one, we can check that the one at the centre
+11:20
+is the same as the original one, but I will leave that up to you. Next up, we have “orthogonal
+11:27
+circles fixed”. This essentially means that if the blue circle intersects the yellow one
+11:33
+orthogonally, then inversion in the yellow circle leaves the blue circle unchanged. The
+11:41
+points can map to some other points, but it still ends up on the original circle, so the
+11:47
+overall figure hasn’t changed. The idea to prove this is that the tangents to the
+11:53
+blue circle pass through the red centre, and also power of a point theorem, which is, well,
+12:00
+a powerful theorem, but not too difficult to prove either.
+12:05
+Now is the converse true as well? I.e. are circles that are fixed orthogonal? Well, apart
+12:12
+from the yellow circle itself, the answer is yes! The idea is to zoom into the intersection,
+12:19
+and note that the outward ray from centre would be perpendicular here, so if the intersecting
+12:26
+angle is not a right angle, then points on the left would be inverted to some point on
+12:32
+the left, and so the circle would not be fixed after inversion. With all these, you can derive
+12:40
+that any circle passing through inverse points has to be orthogonal to the original yellow
+12:45
+circle, AND that intersections of any pair of orthogonal circles have to be inverse points.
+12:55
+Using this, we can even define inversion across a line. Given a point, we can construct orthogonal
+13:02
+circles passing through that point, and the other intersection should be the inverse point,
+13:10
+but this point is precisely the point after reflection across the line! For the curious
+13:16
+among you, here is another thing to ponder: reflection can also be seen as the limit of
+13:23
+inversion when the radius tends to infinity. Can you prove this?
+13:28
+Anyway, that leads us to the third and final property. As before, the yellow circle is
+13:35
+what we are inverting with respect to, and the blue circle and two green points are going
+13:41
+to be inverted. These green points are inverse or symmetric points with respect to the blue
+13:48
+circle. It turns out that after inversion, the two points are still inverse or symmetric
+13:54
+to each other. This is relatively easy once we have the previous properties. First off,
+14:02
+we construct circles passing through those two points. By our previous properties, these
+14:08
+circles have to all be orthogonal to the blue circle. Now invert everything with respect
+14:15
+to the yellow circle. Because inversion preserves angles, these have to be right angles, and
+14:22
+so the intersections of these orthogonal circles have to be inverses to each other. With this
+14:30
+done, we go on to 3D.
+14:31
+[CHAPTER 3: The 3D perspective (1/z)]
+Chapter 3: The 3D perspective (1/z)
+14:37
+We have defined geometric inversion in 2D, but there is nothing in 3D that stops us from
+14:44
+doing this. Given a sphere, points that are inverse to each other have to lie on the same
+14:50
+line, and the distances also multiply to the radius squared. Given how similar these situations
+14:58
+are, lots of properties that we have seen before would generalise. In 2D, inversion
+15:05
+sends circles to circles, and the 3D analogue would be sending spheres to spheres, and straight
+15:12
+lines would be generalised to planes, i.e. planes are just spheres passing through infinity.
+15:20
+With this in mind, let’s consider this case.
+15:24
+This yellow sphere, as always, would be the reference, and we want to invert this blue
+15:29
+sphere. Since the blue sphere passes through the red centre, we know that it would be a
+15:35
+plane after inversion, but which plane? All the points at this intersection have to be
+15:42
+fixed, so the plane has to pass through the intersection, so this purple plane is the
+15:49
+image after inversion. But what does this really mean? If you have a point on the sphere,
+15:56
+we know that the inverse has to lie on this ray, but because we know that the image is
+16:02
+the plane, the intersection would be the image. If the point is below the plane, then we again
+16:09
+consider the intersection of this ray, and the plane. Even though it is phrased as spherical
+16:16
+inversion, this process is much more commonly known as stereographic projection. Now, if
+16:23
+you haven’t watched the previous videos, here is the concept of the Riemann sphere.
+16:29
+Essentially, think of the complex plane in 3D, as well as the unit sphere centred at
+16:35
+the origin. Then for any complex number on the plane, we do the inverse stereographic
+16:41
+projection onto the sphere, so if this point represents 1.2+1.3i, then the green point
+16:50
+on the sphere would correspond to the same complex number. Under this correspondence,
+16:56
+the sphere would be called the Riemann sphere. What we have said is simply that this can
+17:02
+be thought of as spherical inversion with respect to this orange sphere, and so this
+17:08
+point should correspond to infinity, and here comes the fun part. In the previous chapter,
+17:15
+we established that inversion preserves symmetric points, so if we have two symmetric points
+17:22
+with respect to the yellow unit sphere, then after inversion, these two points are still
+17:28
+symmetric, but across the plane, because the plane is the image of the yellow sphere under
+17:35
+inversion. Let’s unpack what this means.
+17:39
+Being inverse points across the unit sphere is the same as inverse points across the unit
+17:46
+circle on the complex plane, and doing the inversion is the same as projecting back onto
+17:53
+the Riemann sphere. So on the complex plane, inversion across the unit circle corresponds
+18:00
+to reflection across the equatorial plane for the Riemann sphere! Isn’t that amazing?
+18:08
+Let’s put this aside for a moment. Consider instead two symmetric points across a line.
+18:15
+After projecting back onto the sphere, these two green points are symmetric to each other,
+18:21
+but across this vertical plane instead. So on the complex plane, reflection across a
+18:29
+line corresponds to reflection across a vertical plane for the Riemann sphere. You might have
+18:35
+guessed what’s coming.
+18:36
+Remember that 1/z is composed of reflection across the real axis, and inversion across
+18:43
+the unit circle, so on the Riemann sphere, it is a combination of reflection across the
+18:50
+equatorial plane, and reflection across the vertical plane. The combined effect of these
+18:57
+two reflections would be rotation along the real axis by an angle of pi. This might not
+19:05
+be obvious, but you would only need a bit of thought on another vertical plane. But
+19:10
+the fact that 1/z corresponds to simply rotation of the Riemann sphere should be somewhat mind-blowing!
+19:18
+This also means that the south pole, which corresponds to the complex number 0, should
+19:25
+be rotated to the north pole, which corresponds to infinity, so in this context it is very
+19:32
+natural to define 1/0 to be infinity.
+19:34
+[CHAPTER 4: The 3D perspective (general)]
+Chapter 4: The 3D perspective (general)
+19:41
+So far, we have established that 1/z is a rotation of the Riemann sphere. But in general,
+19:48
+Möbius maps also include adding and multiplying by some constant complex numbers. Let’s
+19:55
+focus on translation first. This is how it looks on the Riemann sphere, but it looks
+20:01
+a bit too complicated. To make it simpler, we cheat a little bit. Instead of having a
+20:08
+stationary Riemann sphere, we can simply translate the Riemann sphere itself, and stereographically
+20:14
+project from the north pole to get the corresponding complex number, so that’s adding sorted.
+20:22
+Just like in 2D, we can translate the Riemann sphere. What about multiplying a complex number?
+20:29
+For now, focus on stretching and squishing. It turns out there is a simple cheat to represent
+20:36
+this: simply moving the Riemann sphere up and down! The sphere can go up indefinitely,
+20:43
+but the north pole has to be higher than the plane to do the stereographic projection.
+20:49
+The height of the north pole dictates the scaling factor, the stretching or squishing.
+20:55
+So that’s how you can deal with multiplying the modulus of the complex number, but what
+21:02
+about rotation? Turns out this is quite simple. A rotation about the origin on the complex
+21:09
+plane corresponds to a rotation about the vertical axis on the Riemann sphere. So every
+21:19
+simple transformation here is sorted: translations on the complex plane are horizontal translations
+21:25
+of the Riemann sphere, and enlargement and shrinking are vertical translations of the
+21:32
+sphere, rotation is, well, rotation on the sphere, but about the vertical axis, and the
+21:39
+complex inversion is rotation about the real axis.
+21:43
+Unfortunately, when you compose two functions, the resulting transformation on the Riemann
+21:50
+sphere is not that straightforward. For instance, this should be a combination of translation
+21:56
+and a rotation about the real axis, but it just isn’t true. Still, it isn’t actually
+22:03
+awful, and in fact, in general, any Möbius map corresponds to some rigid motion of the
+22:11
+Riemann sphere. So the translations and the rotations we have identified are just simple
+22:18
+examples of rigid motion. And this correspondence is 1 to 1, so any Möbius map can be *uniquely*
+22:28
+represented by a rigid motion. This amazing result is established in this paper published
+22:33
+in 19… wait what? 2012? I’m just really surprised that this isn’t discovered earlier,
+22:41
+so if you can find a paper that explicitly demonstrates this unique correspondence earlier
+22:47
+than 2012, please let me know.
+22:50
+While Möbius maps are interesting in its own right, they have a few important applications
+22:56
+or connections worth a brief mention. For the slightly more theoretical side, the most
+23:02
+direct use would be in hyperbolic geometry. Just like in Euclidean geometry where translation,
+23:09
+rotation and reflection and the combinations of those are the distance-preserving transformations,
+23:16
+in hyperbolic geometry, the Möbius maps and their conjugates are the distance-preserving
+23:22
+transformations. Möbius maps are also the simplest examples of conformal mapping, which
+23:28
+are hugely important in physics, especially fluid mechanics. But the most surprising of
+23:34
+all, Möbius maps are related to special relativity! The show-off explanation is that these two
+23:42
+groups are isomorphic, but to understand it more deeply, check out this book, and also
+23:48
+this YouTube video where the author Sir Roger Penrose himself talked about the book.
+23:55
+Now you might notice that I gave a lot more exercises in this video, because practising
+24:00
+is the only real way to get good with maths, which is exactly what Brilliant is trying
+24:05
+to do as well. They have interactive lessons in all the STEM subjects, with more than 60
+24:12
+courses to choose from. For example, if you want to learn more about the power of a point
+24:17
+theorem I mentioned before, you can do so in their Geometry II course; or if you want
+24:23
+to understand the relationship between special relativity and Möbius maps, you can learn
+24:29
+more about special relativity in Brilliant. This is the bit about causality, but the course
+24:35
+can get quite deep, all the way to 4-vectors and 4-momentum conservation. To sign up for
+24:42
+Brilliant, head over to brilliant.org/mathemaniac to get started *for free*, and the first 200
+24:48
+viewers will get 20% off their annual membership. Thanks Brilliant for sponsoring this video,
+24:55
+and the patrons for supporting the channel. If you enjoyed this video, don’t forget
+25:00
+to subscribe with notifications on, and like, comment and share the video as well. See you
+25:06
+next time!
+
+
+
+
+Introduction
+0:00
+You might have seen visualisations like  this that are used to demonstrate why  
+0:04
+the derivative of x² is 2x. A similar  picture but in 3 dimensions can be used  
+0:12
+to demonstrate why the derivative of x³ is 3x².  In theory, this continues to higher dimensions,  
+0:21
+but the thing is, we can’t visualise them. What  if I tell you that there is a way to visualise  
+0:27
+the power rule for any n, even non-integer or  negative n, just that we need to use complex  
+0:35
+numbers? I know it’s a bit weird to involve  complex numbers, but I promise it’s worth it,  
+0:40
+because the derivative of logarithm and  exponentials fall out very easily that way.
+0:48
+Here’s everything you need about  complex numbers for this video:  
+Complex numbers 101
+0:53
+every complex number a + bi corresponds  to a point (a,b) on the plane. You can  
+1:01
+also use polar coordinates to describe  this point. With coordinates (r, θ),  
+1:07
+the complex number can be written as r e^(iθ). If  you are wondering why the exponential comes up,  
+1:16
+there are a couple of videos on the main channel  about this. The upshot is that using this “polar  
+1:23
+form” of complex numbers, taking a complex number  to an nth power becomes much easier: r e^(iθ)  
+1:32
+becomes rⁿ e^(inθ), so it should correspond  to a point with polar coordinates (rⁿ, nθ).  
+1:44
+That’s what the power function does to a complex  number, and let’s put this aside for a moment.
+1:51
+What about applying logarithm to a complex  number? Well, it becomes the real logarithm of r,  
+1:59
+plus iθ. The polar form doesn’t give us anything  useful, so let’s leave it like that. So the log  
+2:07
+of the polar coordinates (r, θ) gives ln r  + iθ. Again, we put this aside for later.  
+2:18
+The final function we need is the exponential  itself. However, starting from the polar form  
+2:25
+isn’t too convenient, so we start from the plain  old a + bi. The exponential function gives e^(a)  
+2:35
+e^(ib). The output is already in polar form, and  the polar coordinates are (e^a, b). Again, we push  
+2:47
+this aside for a bit. The next step is to look  at their derivatives through the lens of complex  
+2:54
+numbers. Let’s start with the power function,  raising a number to the power n, so a number  
+Power rule
+3:02
+r on the real axis is transformed to rⁿ, and a  nearby point r + h is transformed to (r + h)ⁿ.
+3:14
+Now, by definition, the derivative of this  function at r is the limit of the ratio between  
+3:22
+(r + h)ⁿ - rⁿ, the difference between the two  points *after* you apply the power function, to h,  
+3:32
+the difference between the two points *before*  you apply the power function. In other words,  
+3:39
+how this difference scales by raising the power  n. So the derivative is the scale factor of this  
+3:47
+difference, and we’re about to harness the full  power of complex numbers. The idea is to make  
+3:55
+this new point have polar coordinates (r, θ) for  some very small θ, which means this new point lies  
+4:05
+somewhere on the big circle of radius r. This  means two things: first, this is a circular arc  
+4:14
+with radius r and subtends an angle of θ, so the  length of the arc is rθ. Second, since we are only  
+4:25
+taking a small angle θ, the displacement  from r is pointing almost vertically up.
+4:33
+We cleverly chose the displacement to  be vertically up, with a length of rθ  
+4:39
+away from the real axis. What does it look  like after raising everything to the power  
+4:45
+n? From the result we had earlier, we know that  the new point must have polar coordinates (rⁿ,  
+4:52
+nθ). In the picture after the transformation,  we can reuse the argument a minute ago:  
+5:01
+the new point lies on a circle, with displacement  rⁿ (nθ) away from the real axis, because this  
+5:12
+circular arc has radius rⁿ, and subtends an  angle of nθ. Again, for a small enough θ,  
+5:22
+the displacement from rⁿ is almost vertically  up. Therefore, after raising to the power n, the  
+5:32
+displacement has length rⁿ (nθ). From the original  vertical displacement of rθ to now being rⁿ (nθ),  
+5:45
+the derivative of the power function,  the scale factor of this displacement,  
+5:51
+is equal to the ratio rⁿ (nθ) to rθ, which  is n r^(n-1), exactly the power rule.
+6:05
+What I like about this is that each  part of the expression has a meaning:  
+6:11
+the factor n comes from scaling the polar  angle, and the factor r^(n-1) comes from  
+6:19
+scaling the radius from r to rⁿ. It is also *not*  restricted by dimensions, because the mapping  
+6:28
+between the polar coordinates works for arbitrary  n, even for non-integer or negative n. Of course,  
+6:37
+since this argument uses complex numbers, it’s a  little more involved than the square or the cube,  
+6:44
+but I’d argue that using complex numbers is a  lot more elegant and general, and is applicable  
+6:51
+to other functions too, like the logarithm. The  logarithm sends a point with polar coordinates (r,  
+Logarithm
+7:00
+θ) to ln r + iθ. A point r on the real axis  is mapped to ln r, and the logarithm sends  
+7:12
+the nearby point with polar coordinates  (r, θ) to somewhere vertically above ln r,  
+7:19
+in fact exactly a distance of θ away,  because that’s the imaginary part of log.
+7:27
+Again the derivative is asking for the scale  factor of the displacement after applying log, and  
+7:34
+in this case, it is the ratio of θ to rθ, since  we went from the original displacement of rθ to  
+7:44
+θ after applying the logarithm. This ratio turns  out to be 1/r, which is exactly the derivative  
+7:53
+of log that we expect! Just for good measure,  let’s consider the exponential function as well.  
+Exponential
+8:01
+However, unlike the previous cases, we don’t  displace the point along a circular arc. Instead,  
+8:10
+from a particular point a on the real axis,  we displace vertically upwards, with a small  
+8:17
+distance b away. Then we can use this formula to  see where this point goes under exponentiation.  
+8:27
+It should go to a point of distance e^a  away from the origin, with polar angle b.
+8:36
+By this point, you probably know the drill: since  the point after transformation lies on the big  
+8:42
+circular arc, with radius e^a, and subtends an  angle of b, the new displacement is e^a times  
+8:52
+b. Again, since we started with a small b,  the displacement here is almost vertically  
+9:00
+up. So from the original vertical displacement  of b, it becomes a displacement of e^a times b.  
+9:10
+The derivative, which is the scale factor of the  displacement, can then be computed as e^a itself,  
+9:19
+exactly what we expected for the  derivative of exponentials! So far,  
+9:25
+what we did is actually building the intuition  of taking derivatives of *complex* functions.
+9:32
+For complex functions that map a complex  number to another complex number, generically,  
+9:40
+the displacement isn’t just scaled in length.  It can also change directions. In those cases,  
+9:48
+we say the scale factor is complex when  it also involves rotations. If you want  
+9:55
+to know more about this intuition, go read  Visual Complex Analysis by Tristan Needham,  
+10:01
+where this video is based on;  and if you want to watch videos,  
+10:05
+there’s already a video by vcubingx that  talks about it. Links in the description.  
+10:11
+Thanks for the patrons. Don’t forget to like,  subscribe and comment. See you next time!
+
+
+
+Intro
+0:04
+hey everyone what you're seeing right
+0:06
+now is two illustrations of the complex
+0:08
+derivative on the surface it may seem
+0:11
+identical to the real derivative the
+0:13
+differentiation rules are the same and
+0:16
+the truth is well it is it's just that
+0:18
+visualizing the derivative as the slope
+0:20
+of a graph doesn't generalize well to
+0:23
+complex functions
+0:25
+in this video we'll use a slight change
+0:27
+in perspective to understand what it
+0:29
+means to take a complex derivative
+0:32
+my assumptions for this video are that
+0:33
+you know about complex numbers and how
+0:35
+to work with them and also that you have
+0:37
+some familiarity with the real
+0:39
+derivative and linear transformations
+0:41
+but even if you're not too comfortable
+0:43
+with any of these topics i still
+0:45
+recommend you give this video a shot i
+0:47
+try my best to cover any holes
+0:49
+the primary problem we have here is that
+0:51
+graphing functions of complex variables
+0:54
+is impossible in our three-dimensional
+0:56
+world
+0:57
+let's consider a function f x
+1:00
+we know that the derivative of this
+1:01
+function can be interpreted as the slope
+1:03
+of this graph
+1:04
+but what if i let x be some complex
+1:07
+number z some input a plus b i
+1:10
+well if we consider the input space we
+1:12
+have a complex plane which is two
+1:14
+dimensional
+1:15
+but the output space is also a complex
+1:18
+number which is another two dimensions
+1:20
+needed for this graph
+1:22
+this is where it gets tricky there are
+1:24
+actually many ways by which we can
+1:26
+visualize complex functions
+1:28
+for instance i can graph both the
+1:30
+imaginary output and the real output on
+1:33
+two different plots
+1:35
+or i could consider each complex number
+1:38
+in the output space as a vector
+1:40
+giving us a vector field
+1:43
+or i could even graph the magnitude on
+1:45
+the z-axis and have color represent the
+1:47
+angle but before we talk about complex
+1:50
+derivatives let's revisit the real
+1:52
+derivative
+The Real Derivative, Revisited
+1:57
+let's consider a function f of x
+2:00
+the typical visual is to graph this
+2:02
+function on the cartesian plane take a
+2:05
+small step in the x-axis called dx
+2:08
+measure d y the resulting change in the
+2:10
+y axis and the derivative is the ratio d
+2:13
+y by dx as dx approaches zero
+2:22
+a different way to consider the
+2:24
+derivative is the expression d y is
+2:26
+equal to f prime of x dx
+2:29
+quick side note this is called a
+2:31
+differential
+2:32
+it's a bit more complicated than moving
+2:34
+around d y by d x as a fraction
+2:37
+what exactly is it saying
+2:40
+to visualize it let's break apart the
+2:42
+cartesian axes
+2:44
+this gives us two number lines an input
+2:47
+space and an output space
+2:49
+if i place a point x on the input space
+2:52
+this point is mapped to another point on
+2:54
+the output space f x
+2:57
+now what our differential tells us is
+2:59
+that if we were to take some small step
+3:01
+dx the resulting step d y equals the
+3:05
+derivative of f of x times dx as dx
+3:08
+approaches zero
+3:12
+let's consider the function f of x is
+3:14
+equal to x squared
+3:16
+we know its derivative is f prime of x
+3:18
+is equal to 2x
+3:20
+writing it out in differential form we
+3:22
+get d y is equal to 2x dx now i'm going
+3:25
+to draw a bunch of evenly spaced points
+3:28
+on the input space and their
+3:29
+corresponding mapping on the output
+3:31
+space
+3:34
+i can even draw a line from each input
+3:36
+point to the corresponding output point
+3:38
+to make the visualization easier
+3:43
+now if i zoom into the input space at x
+3:46
+equal to 1 and play out the
+3:47
+transformation we can see that the
+3:50
+points appear to be of scaled by a
+3:51
+magnitude of 2.
+3:53
+this is what it means for f of x to have
+3:55
+a derivative of 2 at x equal to 1.
+3:59
+looking at the differential for x is
+4:00
+equal to 1 we have dy is equal to 2
+4:03
+times dx
+4:06
+similarly if we look at x is equal to 2
+4:09
+we can see that the points are being
+4:11
+scaled by a magnitude of 4 which means
+4:14
+that the derivative at x is equal to two
+4:16
+is four
+4:19
+and furthermore if i were to check x is
+4:21
+equal to negative one it appears that
+4:23
+the points are being scaled by a factor
+4:25
+of negative two
+Differential View
+4:34
+this view of the derivative extends
+4:36
+really well to complex functions
+4:38
+let's consider a complex function f of z
+4:41
+given that our inputs and outputs now
+4:43
+lie in the complex plane we have two
+4:45
+complex planes to work with the input
+4:47
+space and the output space
+4:50
+it's kind of hard to wrap your head
+4:51
+around the first time at least for me
+4:53
+since we don't have a direct visual
+4:55
+instead we're taking some input point
+4:58
+and moving it around this 2d input space
+5:01
+and looking how the corresponding output
+5:03
+point moves around in the 2d output
+5:05
+space
+5:06
+the point in the output space has a
+5:08
+special term the image of c
+5:12
+let's try and build up the same visual
+5:14
+we had with the real derivative from
+5:17
+before we have the input space and the
+5:19
+output space both of which are complex
+5:21
+planes
+5:22
+let's consider a point z and its image f
+5:25
+z
+5:26
+in the real case taking a small step dx
+5:28
+was easy enough we either went left or
+5:31
+right
+5:32
+but here in the complex case we have
+5:34
+infinitely many directions to choose
+5:36
+from
+5:43
+for now though let's choose some
+5:45
+arbitrary direction and consider dc and
+5:48
+the resulting image df
+5:50
+keep this in mind the change df is the
+5:52
+change dz as dz approaches zero which is
+5:55
+why we can approximate them using
+5:57
+vectors i want you to notice how
+5:59
+everything we're doing is analogous to
+6:01
+the real derivative
+6:03
+let's consider the differential in
+6:04
+complex space df is equal to f prime of
+6:07
+z dz
+6:09
+this is telling us that df is equal to
+6:11
+dz times some complex coefficient f
+6:14
+prime of z
+6:15
+but what exactly are the effects of
+6:17
+multiplying by a complex number
+6:20
+consider a multiplication z times w
+6:23
+where z and w are complex numbers
+6:25
+we're trying to understand z's effect on
+6:28
+w
+6:29
+to do this we can express z and w in
+6:32
+polar form giving us z is equal to r one
+6:35
+e to the i theta one and w is equal to r
+6:38
+two e to the i theta two
+6:40
+multiplying these two we get r one r two
+6:42
+times e to the i theta one plus theta
+6:45
+two
+6:46
+this tells us that the resulting product
+6:48
+sums the angles and multiplies the
+6:50
+magnitudes
+6:52
+so z's effect on w is to multiply w's
+6:56
+magnitude by z's magnitude or scale w
+6:59
+and add z's angle to w's angle or rotate
+7:03
+w
+7:04
+in other words we can describe complex
+7:06
+multiplication as a transformation that
+7:09
+scales and rotates complex numbers
+7:14
+so back to the derivative
+7:16
+in this example we can see df is some
+7:19
+result of scaling and rotating dc
+7:23
+in other words df is the result of
+7:25
+multiplying dc by some complex number f
+7:29
+prime of c
+7:31
+but we've chosen some arbitrary
+7:33
+direction for dc
+7:35
+what we need to consider is each and
+7:37
+every direction for dc and their
+7:39
+resulting image df
+7:41
+what it means for a derivative to exist
+7:44
+at this point is for every single image
+7:46
+df to have the same scaling and rotating
+7:49
+factor
+7:51
+in this case each dz is being rotated
+7:53
+clockwise by roughly 2 pi over 5 and
+7:56
+being scaled by roughly 1.15
+7:59
+since every dz has the same rotating and
+8:01
+scaling factor this means that the
+8:04
+derivative exists at z
+8:06
+the value of the derivative is this
+8:08
+scaling factor which we can write out as
+8:11
+1.15 times e to the 2 pi over 5 i
+8:15
+in rectangular form this is 0.38 minus
+8:18
+1.09 i
+8:23
+let's consider another example g of z
+8:26
+here the scaling and rotation factor is
+8:29
+not constant across all d g
+8:32
+for instance this dg is being rotated by
+8:35
+pi over 6 and being scaled by 2.
+8:38
+while this dg is being rotated by pi
+8:40
+over 6 but is being scaled by 0.5
+8:44
+this is what it means for a derivative
+8:46
+to not exist at a point
+8:49
+let that sink in for a bit it's the same
+8:52
+idea we had with the real derivative
+8:55
+complex functions that are
+8:56
+differentiable are called holomorphic
+8:59
+functions
+9:00
+and even though every df being scaled
+9:02
+and rotated by the same factor may seem
+9:05
+like a oddly specific property to
+9:07
+satisfy
+9:08
+most of the functions you can think of
+9:10
+like sine of z e to the z z squared
+9:13
+satisfy this property
+Transformation View
+9:17
+i want to show you a different way to
+9:19
+visualize complex differentiation
+9:21
+given that we're going from a 2d space
+9:23
+to another 2d space we can also
+9:26
+visualize complex functions as a
+9:28
+transformation of a complex plane
+9:31
+you can think of this as passing all the
+9:33
+grid lines i'm drawing through the
+9:34
+complex function
+9:37
+in other words i'm moving every point in
+9:39
+the complex plane to its corresponding
+9:41
+output point
+9:45
+for instance let's try the function f of
+9:47
+z is equal to 1 plus root 3 i times c
+9:50
+which is a constant times the input
+9:59
+notice how it's a scaling of 2 along
+10:01
+with the rotation of pi over 3.
+10:05
+this is the same to what we discussed
+10:07
+when multiplying complex numbers if we
+10:09
+expressed 1 plus root 3i in polar form
+10:12
+we get 2 e to the i pi over 3.
+10:16
+now let's try the function f of z is
+10:19
+equal to z squared
+10:21
+you can focus on the points of plotted
+10:30
+notice how 1 goes to 1 i goes to
+10:33
+negative 1 and 2 goes to 4 like you
+10:35
+would expect
+10:48
+now what would a derivative look like in
+10:50
+this case
+10:51
+let's try and zoom in on some point z is
+10:53
+equal to minus one plus two y
+10:57
+for a derivative to exist this zoomed in
+11:00
+transformation must look like some
+11:03
+complex multiplication a scaling and
+11:05
+rotation
+11:07
+this is the same thing i showed you
+11:09
+earlier with dc
+11:11
+but instead of drawing vectors we're
+11:12
+considering a transformation of space
+11:16
+the derivative of f of z is equal to z
+11:18
+squared is 2z giving us f prime of
+11:21
+negative 1 plus 2i is equal to negative
+11:23
+2 plus 4i
+11:25
+which is a scaling by 2 root 5 and a
+11:27
+rotation by roughly 117 degrees
+11:32
+playing out the transformation
+11:41
+that's exactly what we get
+11:43
+in other words if we were to consider a
+11:46
+complex function to be a transformation
+11:48
+what it means for a derivative to exist
+11:51
+is that if we zoom into a point close
+11:52
+enough the transformation at this
+11:55
+particular point looks like some scaling
+11:57
+and rotation
+11:59
+and the value of the derivative is the
+12:01
+complex number that brings about the
+12:03
+scaling and rotation
+12:06
+let's try a different example
+12:08
+focus on the point one plus i
+12:11
+the derivative is two plus two i which
+12:14
+in polar form is two root two times e to
+12:16
+the i pi over four
+12:18
+so we should expect a rotation by pi
+12:21
+over four and a scaling by two root two
+12:25
+playing out the transformation
+12:35
+that's exactly what we get
+12:43
+here's what a non-differentiable
+12:45
+function would look like
+12:49
+notice how the rotation of the axis is
+12:51
+different
+12:52
+in other words there's a shear
+12:54
+this is not constant rotation and
+12:56
+scaling so it is not a complex
+12:58
+multiplication
+Conformality
+13:02
+you may have also heard of holomorphic
+13:04
+functions to be angle preserving
+13:07
+let's consider two lines that intersect
+13:09
+at a point c and an angle theta
+13:12
+what angle preserving means is that if i
+13:15
+were to pass these two lines through a
+13:17
+function f of z
+13:18
+the angle phi formed by these lines is
+13:21
+equal to theta
+13:22
+as long as f is differentiable at z
+13:26
+this can be seen through our complex
+13:28
+transformation visual
+13:30
+looking at f of z is equal to z squared
+13:32
+notice how all the right angles in the
+13:34
+input grid are preserved
+13:39
+and this is a consequence of a rotation
+13:41
+and scaling view
+13:43
+if all the small changes dc are being
+13:45
+rotated by the same angle the angle must
+13:48
+be preserved right
+13:51
+this angle preserving fact is called
+13:53
+conformality and the functions are
+13:56
+called conformal maps
+13:59
+keep in mind this angle preserving
+14:02
+property only works for non-zero
+14:04
+derivatives
+14:07
+note this doesn't go both ways if a
+14:09
+function is conformal at a point it is
+14:11
+not necessarily differentiable
+14:14
+in this example here the angles are
+14:16
+preserved yet these two vectors have
+14:18
+different scaling factors
+14:23
+i'm not going to go into too much depth
+14:24
+as to the further requirements to make a
+14:26
+function differentiable but essentially
+14:28
+what we're looking for is for the
+14:30
+function to be conformal throughout an
+14:32
+infinitesimal neighborhood of z
+14:35
+i've left a link in the description if
+14:37
+you want to learn more about this
+14:40
+as for calculation it's identical
+14:43
+all the rules like the chain rule the
+14:45
+product rule still apply to complex
+14:47
+derivatives
+14:48
+if you're up for the challenge try
+14:50
+proving these rules using the visuals i
+14:52
+showed you before let me know how it
+14:54
+goes in the comments section
+14:57
+take a moment to recall what we did we
+14:59
+started with the real derivative and we
+15:02
+used two different number lines to
+15:03
+express it as a transformation
+15:06
+by zooming in we were able to see that
+15:08
+the derivative is the scaling factor of
+15:11
+some tiny step dx to some tiny step dy
+15:17
+then we use the same intuition for
+15:19
+complex inputs
+15:28
+we started by considering some arbitrary
+15:30
+direction and taking a step dc then
+15:33
+noticing how it's being scaled and
+15:34
+rotated which is the same as multiplying
+15:37
+by a complex number and that for a
+15:39
+derivative to exist all the scaling and
+15:42
+rotation should be the same across all
+15:44
+directions
+15:48
+then we use the same knowledge on a
+15:50
+complex transformation showing that
+15:52
+zooming in should show some complex
+15:54
+scaling
+Cauchy-Riemann Equations
+16:01
+[Music]
+16:05
+let's try and build up a systematic way
+16:08
+of determining if a function is
+16:09
+holomorphic
+16:11
+if you're familiar with some linear
+16:13
+algebra the zoomed in transformation i
+16:15
+showed you might look oddly similar to a
+16:18
+linear transformation
+16:20
+and this is true in fact the matrix
+16:22
+performing this transformation has a
+16:24
+special name the jacobian matrix let's
+16:28
+try to derive the values of this matrix
+16:32
+let's consider a function f of x plus y
+16:35
+i is equal to u plus v i
+16:38
+here u and v are functions that take in
+16:40
+a complex number x plus y i and output a
+16:44
+real number each
+16:46
+the input space is a complex plane with
+16:49
+axes labeled x and y and the output
+16:51
+space is a complex plane with axes
+16:54
+labeled u and v
+16:55
+let's consider a point z its output f of
+16:58
+z a small change dz and the resulting
+17:01
+change df
+17:04
+we can break dz into dx and dy
+17:07
+similarly we can break df into du and dv
+17:12
+what we're trying to figure out is a
+17:14
+matrix transformation from dc to the
+17:17
+resulting infinite decimal vector df
+17:21
+we can write out dz as a vector dxdy and
+17:24
+we can write out df as a vector du dv
+17:28
+remember this matrix is called the
+17:30
+jacobian matrix
+17:34
+let's focus on the change du
+17:36
+we can write this out as a change in u
+17:39
+from dx plus the change in u from d y
+17:42
+this makes sense the change in u comes
+17:45
+from two parts a change in x and a
+17:47
+change in y
+17:49
+given that these are both differentials
+17:51
+we can write this out as the derivative
+17:53
+of u with respect to x times dx
+17:56
+plus the derivative of u with respect to
+17:58
+y times d y
+18:00
+this is the exact same thing as df is
+18:02
+equal to f prime of z dz
+18:04
+we're just using partial derivatives to
+18:06
+set a variable constant when we take
+18:08
+each derivative
+18:12
+the same thing applies for dv
+18:14
+but now we're taking the derivative of v
+18:16
+instead of u
+18:20
+if i write out both the equations
+18:22
+well this looks like a matrix
+18:24
+multiplication
+18:32
+writing it out we get this matrix
+18:34
+product this matrix is called the
+18:36
+jacobian matrix
+18:40
+but we also know that this matrix
+18:42
+transformation can't be any linear
+18:44
+transformation it has to look like
+18:46
+multiplying a complex number
+18:49
+this means that the scale produced along
+18:51
+the x-axis should be equal to the scale
+18:53
+produced along the y-axis
+18:56
+in addition we need the angle generated
+18:59
+by i-hat and j-hat to be the same
+19:02
+given these conditions we can
+19:04
+algebraically calculate the values of
+19:06
+our complex multiplication matrix
+19:09
+let's multiply a plus b i times x plus y
+19:11
+i
+19:12
+with x plus y i being the complex number
+19:14
+we are operating on and a plus bi being
+19:17
+the complex number we are scaling by
+19:20
+multiplying out we get ax minus b y plus
+19:23
+bx plus ay times i
+19:27
+considering each complex number to be a
+19:30
+vector with the first element being the
+19:32
+real component and the second element
+19:34
+being the imaginary component this
+19:37
+product corresponds to the matrix a
+19:39
+minus b ba
+19:48
+now we're ready to put these two
+19:49
+together
+19:51
+we know both the jacobian matrix and the
+19:53
+complex multiplication matrix should be
+19:56
+equal
+19:57
+since the top left of the complex
+19:59
+multiplication matrix and the bottom
+20:01
+right are a and a respectively it means
+20:04
+that the top left of the jacobian matrix
+20:07
+the partial derivative of u with respect
+20:09
+to x
+20:10
+should be equal to the bottom right of
+20:12
+the jacobian matrix the partial
+20:14
+derivative of a v with respect to y
+20:17
+similarly the top left and the bottom
+20:19
+left of the complex differentiation
+20:21
+matrix are negative v and b respectively
+20:23
+and so the top left of the jacobian
+20:26
+matrix the partial derivative of u with
+20:28
+respect to y should be equal to the
+20:30
+negative of the bottom left of the
+20:32
+jacobian matrix the partial derivative
+20:34
+of v with respect to x
+20:37
+these are the renowned koshi riemann
+20:40
+equations
+20:41
+we can check if any function is
+20:42
+homomorphic or differentiable using
+20:45
+these equations if a function satisfies
+20:48
+these equations it is holomorphic and
+20:50
+vice versa
+20:54
+here an example helps
+20:56
+consider f of z is equal to z squared
+20:58
+plugging in x y i and doing the algebra
+21:02
+we get x squared minus y squared plus
+21:04
+2xy times i
+21:07
+let's check if it satisfies the cauchy
+21:09
+riemann equations
+21:11
+the partial derivative of u with respect
+21:13
+to x is 2x and the partial derivative of
+21:16
+v with respect to y is 2x and they're
+21:20
+equal
+21:21
+the partial derivative of u with respect
+21:23
+to y is negative 2y and the partial
+21:26
+derivative of v with respect to x is 2y
+21:29
+which is that's negative
+21:31
+and so we've shown that z squared is
+21:33
+holomorphic
+21:36
+let's try a counter example
+21:38
+a mapping we can consider is the complex
+21:40
+conjugate of z
+21:42
+which is written with a bar on top of z
+21:45
+this mapping takes in x plus y i and
+21:47
+returns x minus y i
+21:51
+taking the partial derivative of u with
+21:53
+respect to x gives us 1 and taking the
+21:56
+partial derivative of v with respect to
+21:58
+y gives us negative one
+22:00
+and since these aren't equal the cauchy
+22:02
+riemann equations aren't satisfied and
+22:05
+this mapping is not holomorphic
+22:11
+i want to end by showing you the
+22:12
+derivative of e to the z
+Brilliant Ad, Stereographic Projection
+22:15
+but before i show it to you i want to
+22:17
+show you an application of conformal
+22:19
+maps
+22:20
+given a sphere in this case the earth
+22:22
+what's the best way to project the
+22:24
+surface of the sphere onto a flat plane
+22:27
+giving us a map of the earth
+22:29
+well best is subjective but one of the
+22:31
+ways to do this is to apply the idea of
+22:33
+conformal maps to something called
+22:35
+stereographic projection which maps the
+22:38
+surface of a sphere onto the entire xy
+22:41
+plane
+22:42
+using this particular projection we can
+22:44
+preserve the angles between the latitude
+22:47
+and the longitude lines
+22:49
+this takes me to this video sponsor
+22:51
+brilliant
+22:52
+one of their main values is for the
+22:54
+content they teach to be applicable and
+22:57
+in my opinion it's significantly easier
+23:00
+to learn a topic with some motivation or
+23:02
+application for example conformal maps
+23:05
+and stereographic projection
+23:07
+this particular topic is covered in
+23:09
+their differential equations 2 course
+23:11
+which goes over pdes
+23:13
+brilliant focuses on interactability
+23:15
+which is something impossible through my
+23:17
+videos i can't stress how useful these
+23:19
+applets are for learning playing with
+23:21
+this one in particular for stereographic
+23:23
+projection really helped me understand
+23:25
+where each point is going
+23:27
+they have courses for all branches of
+23:29
+math and stem in general for all levels
+23:32
+ranging from statistics and analysis to
+23:34
+computational biology and quantum
+23:36
+physics
+23:38
+so if you're interested you can go to
+23:39
+brilliant.org cubingx and sign up for
+23:42
+free and let them know that you came for
+23:44
+me
+23:45
+and if you want to purchase a premium
+23:46
+subscription the first 200 people to
+23:48
+sign up using my link will get 20 off
+23:51
+the annual premium subscription
+23:53
+once again thank you to brilliant for
+23:55
+their support
+23:56
+back to the e to the z
+Outro, deriv of e^z
+23:58
+we know that e to the z is its own
+23:59
+derivative so if i were to zoom into a
+24:02
+point z the transformation would look
+24:04
+like being multiplied by e to the z
+24:08
+try and verify it as i play the
+24:09
+animation out
+24:22
+if you made it this far please consider
+24:24
+subscribing it helps me out a ton i know
+24:27
+i haven't been the most consistent with
+24:28
+these videos but i'm trying my best
+24:30
+either way i appreciate you guys for
+24:32
+supporting me and thanks for watching
+24:39
+[Music]
+24:46
+you
+
+
+Complex integration (first try)
+0:00
+This video is sponsored by Datacamp, an online platform to learn data science.
+0:05
+[CHAPTER 1: Complex integration (first try)] For real integration, there are two kinds of intuition: the most common one is area
+0:13
+under a graph. So if the function is f(x), then the area is the integral here. The other
+0:21
+intuition is a little more physical - the mass of a long rod, which spans from a to
+0:28
+b. This is basically just thinking of f(x) as a density function. However, the basic
+0:36
+idea behind these two views are the same: it can be thought of as a sum of lots of components.
+0:44
+Here they are areas of rectangular strips. The height is f(x), the function value at
+0:50
+that point, and the width is a small increment in x, say dx, so the integral here is just
+0:58
+summing up all these f(x) dx. I mean, after all, this symbol is just a long S, S for sum.
+1:07
+For the rod intuition, the integral just represents summing up masses of these little rods. f(x)
+1:16
+represents the density of the rod at that point, and dx is the length of the little
+1:22
+rod. We are going to replicate the concept of summing up little things for complex integration.
+1:28
+However, this is slightly more complicated. Generalising the integrand isn’t difficult
+1:35
+- simply replace it with a complex function! So in our rod intuition, we have to think
+1:42
+of the density as a complex function. Weird, but still, roll with it. Next up, we have
+1:50
+to change our dx to dz, a complex increment, but what does that even mean? Well, focus
+1:58
+on that tiny rod with length dx, in the complex analogue, dz would mean a small complex increment,
+2:07
+so the length is a complex number now. The final thing to generalise would be the upper
+2:13
+and lower limits. The thing is, we can’t just let these limits be complex and call
+2:20
+it a day. The difference here is that in our previous case for real integration, saying “from
+2:27
+a to b” isn’t ambiguous, there can just be one direction to go. However, in the complex
+2:34
+world, saying “from a to b” is not specific enough, because we are on a plane now. The
+2:41
+straight line path is just one of the options, and you can also have a curved rod from a
+2:48
+to b, and the thing is that integrating along different curves *could* be different, so
+2:56
+we have to specify the path taken. So let’s denote this curved path to be gamma, and the
+3:03
+integral along gamma is denoted like this. This directed path is called a contour. Usually,
+3:11
+though, we will be dealing with closed loops. And in this case, we can use a fancier integration
+3:18
+symbol to say that we are working on a closed contour, but honestly, as long as you specified
+3:25
+your curve gamma correctly, the original one is still fine.
+3:30
+So that’s essentially the definition of complex integration. But the thing is, how
+3:36
+do we compute this? I mean, technically, you can just repeat the definition and sum up
+3:41
+all the dz contributions, but that’s way too inefficient. Well, one slightly better
+3:48
+way is to do direct parametrisation. It starts off like this: well, we don’t know how to
+3:55
+do complex things, but we do know how to integrate real functions, or rather, even if the integrand
+4:03
+f(x) is complex-valued, as long as we are integrating over the reals, we can always
+4:10
+just separate f(x) into its real and imaginary parts, and integrate each part separately.
+4:18
+So what if, somehow, we can apply another function phi, that transforms the real path
+4:26
+over to the complex path? Then we can just focus on this familiar setting. The process
+4:33
+of finding phi is parametrisation, and so now, the path is from phi (a) to phi(b).
+4:43
+We wanted to compute the integral of f(z)dz along this contour gamma, and we now want
+4:50
+to replicate it in the real setting. So for a given patch of the real rod near a point
+4:57
+x, we should associate it with f(phi(x)), because after the phi transformation, this
+5:04
+will be the corresponding function value at that point. The catch is that it is now a
+5:12
+complex increment rather than just a real increment in the real case, so we need to
+5:18
+scale dx by something to get dz. From the intuition we developed on differentiation,
+5:26
+this is precisely the derivative of phi at x! So the complex integral is now represented
+5:34
+just as a real integral. To reiterate, by the parametrisation, z is simply phi (x),
+5:43
+and a small complex increment dz is related to dx by the scaling factor, phi prime of
+5:50
+x. And this, well, doesn’t give us too much insight for now. To have more insights, we
+5:58
+need to go to the second chapter. [CHAPTER 2: Pólya vector field]
+Pólya vector field
+6:05
+I have mentioned Pólya vector field in those two videos, but a brief recap wouldn’t hurt.
+6:11
+For every point z on the complex plane, we attach a vector corresponding to the value
+6:17
+of f(z), but conjugated. More explicitly, if we write z and f(z) in their real and imaginary
+6:26
+parts, then the vector to be plotted would be (u, -v). I think it might be worth pointing
+6:34
+out that both u and v are actually functions of x and y. However, if we directly attach
+6:41
+such a vector to even just a selection of z’s, the long vectors can clutter up the
+6:48
+plot, and so usually, we standardise the length of the vectors, and sometimes, use colours
+6:56
+if we really need to indicate the length. But what is so special about this construction?
+7:03
+This will require a few steps of straightforward manipulations, so pause if necessary: first,
+7:11
+we will compute the divergence of the resulting vector field, which can be thought of as this,
+7:18
+and then we get the difference of partial derivatives. And the 2D curl of the same vector
+7:25
+field can be similarly calculated, and this time it is the negative of a sum of these
+7:32
+partial derivatives. But if we put the two expressions together, does it ring a bell?
+7:39
+They have something to do with the CR equations! More precisely, the first equation is equivalent
+7:47
+to saying that the divergence of the Pólya vector field is 0, while the second one is
+7:53
+equivalent to saying the 2D curl is 0. To reiterate this, if f satisfies the Cauchy-Riemann
+8:03
+equations, the divergence and 2D curl of its Pólya vector field are both 0. Isn’t that
+8:11
+amazing? However, this field has another use we are going to see right now.
+8:17
+[CHAPTER 3: Complex integration (second try)] Let’s go back to complex integration. Just like before, we integrate from a to b through
+Complex integration (second try)
+8:29
+the path gamma, and the integral tells us to sum the contributions by these little complex
+8:36
+increments dz. But now, think of the complex number f(z) as a vector, and dz as a vector
+8:45
+as well, and focus on f(z) times dz. To do that, we can consider the arguments of the
+8:53
+two complex numbers. Let’s say the argument of f(z) is alpha, and that of dz is beta,
+9:03
+then multiplying them just means multiplying the modulus and adding up the arguments. How’s
+9:11
+this gonna help? Well, enter Pólya vector field. The vector attached at this point is
+9:18
+f bar, with argument negative alpha, but the angle between f bar and dz is special. If
+9:27
+we call this angle theta, then it is precisely the difference between the angles beta and
+9:34
+negative alpha, and in fact theta is just alpha plus beta.
+9:40
+Let’s clean things up for a bit. The only angle we’ll be dealing with from now on
+9:46
+is theta. By Euler’s formula, we can rewrite e^(i theta). Now, does the first term here
+9:54
+ring a bell? Multiplying the magnitudes of two vectors, and cosine of the angle between
+10:01
+them… Yes, that’s the dot product of the two vectors. So if we think of f bar as the
+10:08
+force, and dz as the displacement, then this product is simply work done by the force over
+10:17
+a small displacement, and so integrating over the contour means the *total* work done by
+10:24
+the Pólya vector field on gamma. That’s only the real part of the integral. What about
+10:31
+the imaginary part? Even though it screams “cross product”, we will use something
+10:37
+else. We will consider the normal to dz. Then angle made between the normal and f bar is pi/2
+10:48
+- theta. Since sin theta is just cosine of this angle, we can identify this imaginary
+10:56
+part as another dot product. More precisely, it should be the dot product of f bar and
+11:04
+the normal. This time we think of f bar as fluid flow, and dot it with the normal to
+11:12
+dz, which can be physically interpreted as flux, which means how much fluid is going
+11:19
+directly across dz, or basically, the component of the fluid velocity normal to dz. With that
+11:28
+in mind, after summing up all these contributions, the imaginary part of the integral would be
+11:34
+the total flux of fluid across this contour. So just to recap, the complex integral can
+11:42
+be made more intuitive: the real part is the work done by the field f bar, and the imaginary
+11:49
+part is the flux by the field f bar across gamma. This is an amazing result because if
+11:57
+we have the Pólya vector field, then work and flux are quite tangible things. For example
+12:04
+here, the vector field goes across the contour gamma from left to right at basically every
+12:11
+point, so without any calculation, we know that the imaginary part is quite positive.
+12:19
+But this result has another very important consequence, which is Cauchy’s theorem.
+12:26
+[CHAPTER 4: Cauchy’s theorem] Proving the theorem is now just combining results we know. We now suppose gamma is a
+Cauchy's theorem
+12:37
+closed contour, and the region it encloses is D. Then Green’s theorem says the line
+12:43
+integral around gamma is related to area integral of 2D curl. But the left hand side is work
+12:52
+done along this closed contour. Next up, we have divergence theorem, which relates the
+12:59
+divergence integral to an integral across gamma, and the left hand side is flux across
+13:07
+the closed loop gamma. Finally, we know a few minutes ago, that the divergence and 2D
+13:15
+curl of the Pólya vector field are both 0, as long as f satisfies the Cauchy-Riemann
+13:22
+equations. So let’s combine all these results together. If the CR equations are satisfied
+13:30
+everywhere in D with continuous partial derivatives, then both total work done along and total
+13:37
+flux across gamma are 0. Since the complex integral can be written in terms of work and
+13:44
+flux, it will be 0. This theorem is so important that I think we need to get it right. Let’s say both
+13:54
+gamma and D live inside a bigger set U, and f is holomorphic, or complex differentiable
+14:01
+throughout this bigger set U, and gamma is any closed loop completely inside U, then
+14:09
+the integral of f around gamma is 0. This is actually not precise enough, and here is
+14:17
+just a glimpse of how we make things rigorous. Don't be intimidated by the maths jargon - I
+14:24
+just want to get a point across, so bear with this bit. One version of this theorem is to
+14:30
+require U to be a simply-connected domain. Essentially this means that any closed loop
+14:38
+like this one gamma, can be continuously shrunk to a single point. If I remove a point here,
+14:46
+say this white dot, then we can’t shrink it all the way to a point, so in this case,
+14:53
+U minus a point is not simply-connected. The other, more general, version only requires
+15:01
+that U is open, but gamma is what’s called homologous to 0. To put it simply, this means
+15:09
+that for any point outside of U, the winding number of gamma about that point is 0. In
+15:17
+both versions of the theorem, we require that the curve gamma is piecewise smooth.
+15:24
+Anyway, the point is that the derivation is only the big picture, and I have swept a lot
+15:31
+of assumptions under the rug. Still, it is very important to see the big picture first,
+15:37
+and care about those little details later. But why is this theorem so important? It feels
+15:44
+like this trivialises complex analysis because the integral is always 0, but first, f needs
+15:52
+to be holomorphic throughout the set U, so if f is not holomorphic, even just at a point,
+15:59
+this theorem fails. In fact, we are going to compute the integral of 1/z later, and
+16:06
+1/z is not holomorphic at 0, at least on the traditional complex plane. So why is this
+16:14
+important? You’ve just told me that sometimes it doesn’t work! Well, let’s say that the region where f is holomorphic, does not completely cover
+16:24
+gamma and D. Suppose that we integrate anticlockwise along gamma, then another slightly modified
+16:32
+curve will give the same value for the integral. Why? Well, if we reverse direction in one
+16:39
+of those sections, then applying this theorem, the integral would be 0. More specifically,
+16:47
+the integrals along the different sections add up to 0. And so they are negative of each
+16:53
+other, but the negative sign can be cancelled by reversing the direction we integrate along.
+17:00
+And so these contours would give us the same integral! So, as long as f is holomorphic
+17:08
+in the region between two loops, and the two loops are both anticlockwise, or both clockwise,
+17:14
+the integrals remain the same, which allows us to deform the contours, and very useful
+17:21
+sometimes. And like I said before, we are going to deal with 1/z now, using the ideas
+17:28
+we have just seen. (Sponsorship segment) But before that, I want to give thanks to this video’s sponsor, Datacamp. Datacamp
+17:35
+is an online learning platform that offers more than 350 different courses for you to
+17:41
+learn basic and intermediate Python, SQL, and R, and how to visualise data using those
+17:48
+languages. I am personally going through the introduction to R course, because I didn’t
+17:55
+have the chance to learn R before, and this course is very friendly to beginners. You
+18:01
+might notice that there is XP points here, and this is what I really like. Even if you
+18:07
+get the wrong answers, it wouldn’t affect your XP, but you will earn less XP if you
+18:13
+take a hint. Rather than being spoon-fed, it encourages you to actually try, which is
+18:20
+very important in learning a new skill. Data science is very useful in any field of work
+18:27
+these days, and you can use my link in the description box below and check out the first
+18:33
+chapter of any Datacamp course for free. Now back to the video.
+18:38
+[CHAPTER 5: Integrating 1/z] In this chapter, we will focus on integrating 1/z around a closed loop gamma, and gamma
+Integrating 1/z
+18:50
+is a circle centred at the origin, with radius r, and we integrate anticlockwise. But before
+18:58
+we actually compute it, it’s good to have a rough idea of what we should expect. This
+19:05
+is the Pólya vector field for the function 1/z. Based on our previous chapters, we know
+19:12
+how to get the complex integral from this vector field. The real part is the work done
+19:19
+by this field along our contour. However, our field is perpendicular to the contour,
+19:26
+and it happens everywhere along the contour, so we should expect the total work done to
+19:33
+be 0. What about the flux? Well, this time, the field goes from left to right, so we experience
+19:42
+positive flux, and this left to right is everywhere along the contour, so we should expect the
+19:50
+flux to be positive. So without any computation at all, we already know that the integral
+19:58
+needs to be purely imaginary, and the imaginary part is positive.
+20:04
+But how to calculate the exact value? Well, here is one way to do it. We will be using
+20:11
+the direct parametrisation method. To use it, we need to know what the parametrisation
+20:17
+phi is. The most natural way to parametrise is through the argument, so 0 would correspond
+20:25
+to the point on the real axis here, and going from 0 to 2 pi corresponds to going around
+20:33
+gamma once. To make this a lot more explicit, we need the formula of phi. In this case,
+20:40
+phi (x) is r * e^(ix). Well, actually, because we are working with angles, it makes a lot
+20:48
+more sense to declare the variable theta instead, and now it is a matter of plugging stuff in.
+20:56
+We have the formula of phi, and also the lower and upper limits being 0 and 2 pi, and just
+21:04
+plug stuff in and use the formula here. Note that the denominator here is phi (theta),
+21:12
+and the function f is 1/z, so we have this first part. And the remaining bit is just
+21:20
+the derivative of phi. But we can clear the denominator entirely, and we are just left
+21:27
+with i in the integrand, and so the integral turns out to be 2 pi i.
+21:34
+It is worth noting that the value of the integral does not depend on r, even though the contour
+21:42
+gamma depends on r. This is because, even if we have a different radius, f is holomorphic
+21:49
+in this pink region that encloses the region between two loops entirely, so by Cauchy’s
+21:57
+theorem, the two integrals are the same. So in this chapter, we see that the integral
+22:03
+of 1/z around a circular contour is 2 pi i, and it is also nice to realise that the contour
+22:12
+is traversed anticlockwise. And this integral, right there, I would say, *THE* most important
+22:20
+integral throughout complex analysis. For the next chapter, we are going to look at
+22:25
+more integrals. [CHAPTER 6: Other powers of z]
+Other powers of z
+22:32
+Similarly, we think of the integral of 1/z^2. Just like the previous case, the radius r
+22:39
+doesn’t matter, as long as it encircles the origin. And again, we will use the work-flux
+22:46
+result to get some rough idea first. This is the Pólya vector field of 1/z^2, and let’s
+22:54
+see how it helps. First, let’s see the work done. Well, for the upper half of the loop,
+23:01
+we can see that the vector field generally aligns with the direction of travel, and so
+23:07
+the work done on the upper half is positive, but on the lower half, the vector field generally
+23:15
+works against our direction, so the work done on the lower half is negative. And due to
+23:22
+the up-down symmetry of this vector field, the overall effect is that no work is done
+23:28
+along gamma. What about the flux then? This time, we first focus on the right half of
+23:36
+the contour. The vector field generally points out of the loop, and so the flux on the right
+23:43
+half is positive, and on the left half of the loop, it generally points into the loop,
+23:51
+and so the flux here would be negative. So just like before, we can use the left-right
+23:57
+symmetry of the vector field to conclude that the overall flux across the loop should be
+24:04
+0. So the integral turns out to be 0.
+24:09
+But what about 1/z^3? Of course, we can consider its Pólya vector field, and by symmetry,
+24:16
+this would be 0 again, but is there a more general way to do it? Consider instead a field
+24:23
+which is a superposition of a source field, which can be thought of as a copy of 1/z like
+24:30
+we saw before, just translated. On the other side, we have the opposite of a source, so
+24:37
+we call it a sink, and this is a copy of -1/z, again translated. If we bring these together,
+24:47
+while doing the appropriate scaling, we should get the vector field of 1/z^2. How does this
+24:54
+help? Well, let’s revert back to the source and sink separated. We now try to integrate
+25:01
+along a large closed loop enclosing both the source and sink, and we will deform this loop,
+25:09
+which means we consider this loop instead. Again the integral along this loop will be
+25:20
+the same as that on the original loop, because it encloses the source and sink together anticlockwise.
+25:29
+Not too surprisingly, these two circular loops would give exact opposite values, and so they
+25:36
+cancel out each other, and for the link between them, the overall effect is just going back
+25:42
+and forth, and so the integrals would again cancel out each other. So the integral along
+25:49
+the original contour would be 0, and this has nothing to do with the distance between
+25:56
+the source and the sink. So throughout the process, the integral along this loop is 0,
+26:03
+and hence at the end, the integral of 1/z^2 is 0. This can actually generalise. This time,
+26:11
+we put these two opposite fields together. On the right we have a 1/z^2 field, translated;
+26:20
+and on the left, similarly, we have a -1/z^2 field, translated. And again, we try to merge
+26:29
+these two fields together, scaling appropriately, and in the end, we get a 1/z^3 field, and
+26:38
+so using pretty much the same argument as before, we can conclude that, again, the integral
+26:45
+is 0. And then using the same argument, the integral of 1/z^4 would be 0 again, and so
+26:53
+on. If you are wondering why combining the opposite fields of 1/z would give 1/z^2, or combining
+27:02
+opposite 1/z^2’s would give 1/z^3, you can pause and verify this limit over here for
+27:09
+n larger than 1. These two are the opposite fields that we have been doing, and this prefactor
+27:17
+here is the appropriate scaling that I was talking about. In fact, this limit is pretty
+27:24
+much just the derivative of the negative powers of z. Anyway, in summary, for gamma being
+27:32
+a closed loop around the origin, first off, the integral of 1/z is 2 pi i, which is, as
+27:40
+I said before, the most important integral. Next, we have the integral of 1/z^n is 0,
+27:49
+as long as n is larger than 1. This is what we have spent this entire chapter on. And
+27:57
+if we have positive powers instead, then the integral is 0. This is because the function
+28:04
+will be holomorphic and we have Cauchy’s theorem. So among all integer powers of z,
+28:11
+the integral is 0, except for 1/z, which is partly why this is so important. You might
+28:20
+see where this is going, but we will take a look at Cauchy integral formula first.
+28:25
+[CHAPTER 7: Cauchy integral formula] This time we are going to investigate this type of integral, where gamma is any closed
+Cauchy integral formula
+28:36
+loop around a, and f is any function holomorphic throughout the region enclosed by gamma. Calculating
+28:45
+this integral is not too difficult if we first try to deform this loop. The thing about this
+28:51
+integral is that f(z) is holomorphic within gamma, and so the integrand is holomorphic
+28:59
+except possibly at a. So by Cauchy’s theorem, we can just shrink it very close to a, and
+29:07
+the integral remains unchanged. The advantage of doing this shrinking is that now every
+29:14
+point on this loop has its function value very close to f(a). And so the integral can
+29:21
+be estimated by replacing the numerator as f(a). The good thing here is that f(a) is
+29:30
+a constant, and so it can be taken outside of the integral, and what remains in the integral
+29:37
+is a disguise of the integral of 1/z, just translated by a, and so it is 2 pi i. Now,
+29:47
+the approximation sign would be an equal sign when we shrink the loop further and further
+29:53
+towards a, and so this is really an equality. So by a rearrangement, we have established
+30:01
+this equation, the Cauchy integral formula. However, what is so special about this formula? The first thing to notice is that since we
+30:12
+are integrating along gamma, we actually only need to know the value of f on that path,
+30:19
+and yet we are able to determine the value of f in the interior of gamma, actually *every*
+30:25
+point in the interior. This just demonstrates how rigid holomorphic functions actually are.
+30:33
+The other consequence of this formula, relevant to what is coming next, would be to differentiate
+30:39
+it. Here is what happens when you try to differentiate with respect to a. Here, I am just differentiating
+30:47
+the 1/(z-a) part. Now repeat this trick and differentiate. Again, I’m just differentiating
+30:55
+the 1/(z-a)^2 part, but just note that there is now a factor of 2 here. And we can keep
+31:03
+going, and in general, this is the formula for the nth derivative of f.
+31:10
+There are two messages in this more general form of Cauchy integral formula. From a more
+31:16
+theoretical perspective, this tells us that we can differentiate any holomorphic function
+31:23
+however many times we want. From a more practical perspective, this is one way to compute the
+31:30
+derivative of f, using just the value of f on gamma, and now we go to the most useful
+31:38
+theorem in complex analysis: residue theorem.
+Residue theorem
+31:43
+[CHAPTER 8: Residue theorem] Residue theorem is a general method of computing the integral of f(z) around a closed loop.
+31:54
+Now, f(z) would not be fully holomorphic, otherwise, we know this is 0 by Cauchy’s
+32:00
+theorem. However, for residue theorem to work, there can only be a finite number of points
+32:07
+where f is not holomorphic. These points are usually called singularities, and just as
+32:14
+we have done before, we are going to deform the loop to our advantage. This is the loop,
+32:20
+which might look complicated, but this blue dot will track the path for us. First off,
+32:27
+it tracks anticlockwise around one of the singularities, then it goes to another loop,
+32:34
+and from there, tracks anticlockwise around that singularity, and then repeats for another
+32:41
+singularity, ultimately back to the original spot. Now the good thing here is that the
+32:47
+integral around this triangular loop should be 0, again by Cauchy’s theorem, and so
+32:54
+we can just focus on those singularities, but still, how do we compute the integral
+33:01
+around these singularities? We have actually calculated easy examples of integrals before using integer powers of
+33:10
+z, so an idea would be to break down f(z) in terms of these integer powers! If this
+33:18
+is possible, then all the terms involving negative powers of z except -1 would give
+33:25
+0 contribution to the integral; and of course all the nonnegative powers of z would give
+33:31
+0 as well, and then we are just left with the -1 power term. And so integrating f(z)
+33:40
+would be 2 pi i times that -1 power coefficient, where gamma here is just a closed loop around
+33:48
+a, and the 2 pi i is that most important integral. But can we actually express f(z) in this series?
+33:59
+After all, if that’s not possible, these discussions are useless, but good news - we
+34:05
+can! This is called Laurent series, and for the purposes of integration, the most important
+34:13
+term would be the coefficient labelled c_{-1} here, and so we give it a name - residue at
+34:21
+a. Now technically, Laurent series requires some assumptions to exist. If this is a, where
+34:29
+the series is centred around, we need f to be holomorphic in an annulus around a, but
+34:37
+this assumption is pretty much always satisfied for our purposes. Anyway, the most important takeaway here is that the integral of f(z) around a is 2 pi
+34:49
+i times the residue of f at a. There are many ways of denoting this, but I am going to use
+34:56
+this notation: Res sub f of a. And if we go back to the integral we are working on, labelling
+35:05
+the singularities, then the a_1 loop contributes 2 pi i times the residue there, similar for
+35:12
+the other singularities. And so, the integral of f(z) would simply be 2 pi i times the sum
+35:22
+of the residues at the singularities that gamma encircles, but I think it is important
+35:28
+to point out that gamma, just like here, needs to be traversed anticlockwise, and ta-da!
+35:36
+This is the Residue theorem, but how do we actually compute those residues? It turns
+35:43
+out that a lot of the times, just doing a series expansion and extracting that -1 power
+35:51
+is the most efficient method. So for example, if we need to find the residue of e^(1/z)
+35:58
+at 0, then from the usual power series for the exponentials, we can just directly substitute
+36:06
+1/z there, and the residue would be 1, because that is the coefficient of 1/z here.
+But why?
+36:14
+[CHAPTER 9: BUT WHY?] From the famous book “Surely You’re Joking, Mr Feynman”, “One time (Feynman) boasted,
+36:24
+"I can do by other methods any integral anybody else needs contour integration to do." So
+36:32
+Paul puts up this tremendous damn integral he had obtained by starting out with a complex
+36:38
+function that he knew the answer to, taking out the real part of it and leaving only the
+36:44
+complex part. He had unwrapped it so it was only possible by contour integration! He was
+36:52
+always deflating me like that. He was a very smart fellow.” Here, he was talking about
+36:58
+real integrals, yet those are only possible by contour integration. Now, nobody actually
+37:05
+knows which integral he’s talking about, but there is a nice thread on StackExchange
+37:11
+that tries to create one anyway. The idea behind is not actually difficult, just using
+37:19
+Cauchy integral formula, but it creates really scary-looking integrals which could definitely
+37:25
+have stumped Feynman. But there can be some other real integrals that are easier to compute
+37:32
+using complex analysis. One standard example is this integral, but I will skip through the details of calculation
+37:41
+here, because I want you to do it yourself. To convert it to a contour integral, the most
+37:47
+natural choice of the integrand would be to simply replace x by z, but it turns out that
+37:54
+integrating cosine is usually bad in complex settings, just from experience, and so we
+38:01
+use e^(iz) instead, and take the real part. In this case, however, they are equal, where
+38:10
+the path gamma_1 is the real line. Can you figure out why the imaginary part of the integral
+38:16
+would automatically be 0? To harness the power of complex analysis, we first consider the
+38:24
+finite case where the path goes from -R to R, and then close the contour by going on
+38:32
+a semicircular path anticlockwise from R back to -R. The integrand is not completely holomorphic,
+38:42
+and the singularities are precisely plus or minus i, because they make the denominator
+38:48
+0. The closed contour encloses exactly one of those singularities, namely i.
+38:57
+By residue theorem, the integrals along two parts of the contour add up to 2 pi i times
+39:04
+the residue at i. The straight line part is exactly what we want, when R tends to infinity,
+39:12
+and the residue is something that can be readily calculated, so we hope that this semicircular
+39:19
+part is easy. As it turns out, in this specific case, this goes to 0 as R tends to infinity,
+39:29
+and so we only need to calculate the residue here. So the details that are left would be
+39:35
+why this will tend to 0 as R tends to infinity, and how to calculate the residue in the first
+39:43
+place. I have considered going into more details, but to be honest, I don’t really know how
+39:50
+many people will watch until this point, so if you’re still here, leave a comment. Basically
+39:56
+to preserve my sanity in making a 30-minute video, I have put some links in the description
+40:03
+for the details required instead. Hopefully, this basic idea is still fascinating, and
+40:12
+the core of the whole thing. If you are still watching, please subscribe with notifications
+40:18
+on, like the video, comment and share the video as well. See you next time. Bye!
+
+

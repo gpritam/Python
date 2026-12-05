@@ -1,0 +1,139 @@
+$date
+   Mon Nov 23 07:27:07 2026 UTC
+$end
+$version
+    MyHDL 0.11.52
+$end
+$timescale
+    1ns
+$end
+
+  $scope module detector $end
+    $var reg 1 ! x $end
+    $var reg 1 " clk $end
+    $var reg 1 # rst $end
+    $var reg 1 $ y $end
+    $scope module detector_10111 $end
+      $var reg 1 ! x $end
+      $var reg 1 " clk $end
+      $var reg 1 # rst $end
+      $var reg 1 $ y $end
+      $var string 3 % nxt $end
+      $var string 3 & state $end
+    $upscope $end
+  $upscope $end
+
+$enddefinitions $end
+
+$dumpvars
+0!
+0"
+1#
+0$
+sS0 %
+sS0 &
+$end
+#5
+1"
+#10
+0"
+0#
+1!
+sS1 %
+#15
+1"
+sS1 &
+#20
+0"
+0!
+sS2 %
+#25
+1"
+sS2 &
+sS0 %
+#30
+0"
+1!
+sS3 %
+#35
+1"
+sS3 &
+sS4 %
+#40
+0"
+#45
+1"
+sS4 &
+1$
+sS1 %
+#50
+0"
+0!
+sS2 %
+#55
+1"
+sS2 &
+sS0 %
+0$
+#60
+0"
+1!
+sS3 %
+#65
+1"
+sS3 &
+sS4 %
+#70
+0"
+#75
+1"
+sS4 &
+1$
+sS1 %
+#80
+0"
+#85
+1"
+sS1 &
+0$
+#90
+0"
+0!
+sS2 %
+#95
+1"
+sS2 &
+sS0 %
+#100
+0"
+1!
+sS3 %
+#105
+1"
+sS3 &
+sS4 %
+#110
+0"
+0!
+sS2 %
+#115
+1"
+sS2 &
+sS0 %
+#120
+0"
+1!
+sS3 %
+#125
+1"
+sS3 &
+sS4 %
+#130
+0"
+#135
+1"
+sS4 &
+1$
+sS1 %
+#140
+0"

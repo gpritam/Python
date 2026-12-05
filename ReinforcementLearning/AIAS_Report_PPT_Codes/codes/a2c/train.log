@@ -1,0 +1,22 @@
+Episode: 0, Train reward: -1197.18, Greedy eval: -1176.68
+Episode: 5, Train reward: -1619.56, Greedy eval: -1330.22
+Episode: 10, Train reward: -1529.48, Greedy eval: -1426.28
+Episode: 15, Train reward: -1270.86, Greedy eval: -1234.39
+Episode: 20, Train reward: -1050.77, Greedy eval: -787.42
+Episode: 25, Train reward: -527.59, Greedy eval: -274.54
+Episode: 30, Train reward: -259.89, Greedy eval: -146.47
+Episode: 35, Train reward: -128.64, Greedy eval: -134.96
+Episode: 40, Train reward: -122.08, Greedy eval: -126.14
+Episode: 45, Train reward: -129.06, Greedy eval: -158.35
+Episode: 50, Train reward: -118.13, Greedy eval: -276.81
+Episode: 55, Train reward: -115.41, Greedy eval: -833.05
+Episode: 60, Train reward: -123.07, Greedy eval: -122.57
+Episode: 65, Train reward: -243.43, Greedy eval: -123.12
+Episode: 70, Train reward: -258.61, Greedy eval: -122.86
+Episode: 75, Train reward: -114.88, Greedy eval: -121.75
+Episode: 80, Train reward: -120.13, Greedy eval: -121.69
+Environment solved.
+
+Best greedy-eval reward: -121.69
+Total runtime of the training is 90.7 seconds
+

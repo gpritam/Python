@@ -1,0 +1,23 @@
+Episode: 0, Train reward: 90.91, Greedy eval: -0.33, sigma: 0.60
+Episode: 5, Train reward: 87.36, Greedy eval: -4.80, sigma: 0.57
+Episode: 10, Train reward: 84.44, Greedy eval: -15.24, sigma: 0.55
+Episode: 15, Train reward: 92.57, Greedy eval: 66.37, sigma: 0.53
+Episode: 20, Train reward: 82.65, Greedy eval: 88.41, sigma: 0.50
+Episode: 25, Train reward: 93.81, Greedy eval: 88.37, sigma: 0.47
+Episode: 30, Train reward: 87.66, Greedy eval: 85.23, sigma: 0.45
+Episode: 35, Train reward: 90.01, Greedy eval: 86.84, sigma: 0.42
+Episode: 40, Train reward: 90.69, Greedy eval: 88.48, sigma: 0.40
+Episode: 45, Train reward: 93.34, Greedy eval: 88.08, sigma: 0.38
+Episode: 50, Train reward: 87.25, Greedy eval: 77.76, sigma: 0.35
+Episode: 55, Train reward: 72.99, Greedy eval: 73.80, sigma: 0.33
+Episode: 60, Train reward: 89.96, Greedy eval: 49.51, sigma: 0.30
+Episode: 65, Train reward: 91.49, Greedy eval: 49.94, sigma: 0.28
+Episode: 70, Train reward: 88.22, Greedy eval: 73.11, sigma: 0.25
+Episode: 75, Train reward: 86.50, Greedy eval: -21.93, sigma: 0.23
+Episode: 80, Train reward: 86.06, Greedy eval: -0.98, sigma: 0.20
+Episode: 85, Train reward: 91.38, Greedy eval: 94.69, sigma: 0.20
+Environment solved.
+
+Best greedy-eval reward: 94.69
+Total runtime of the training is 138.8 seconds
+
